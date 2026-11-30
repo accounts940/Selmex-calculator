@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Selmex Price Calculators</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -609,7 +609,113 @@
   }
   .price-card.minimum .psub b{ color:var(--blue); }
   .price-card.recommended .psub b{ color:var(--amber); }
+
+  /* ================= PRODUCT TEST REPORT (added) ================= */
+  :root{ --violet:#A78BFA; --violet-dim:#2E2650; --green:#25D366; }
+  .switcher button.active.tab-report{ color:var(--violet); box-shadow:inset 0 0 0 1px var(--violet); }
+  @media (max-width:520px){
+    .switcher{ gap:4px; padding:5px; }
+    .switcher button{ flex-direction:column; gap:5px; padding:10px 2px; font-size:12px; line-height:1.15; text-align:center; }
+    .switcher button svg{ width:19px; height:19px; }
+  }
+  #panelReport .rpt-grid{
+    display:grid; grid-template-columns:320px 1fr; grid-template-areas:"form preview" "actions preview";
+    grid-template-rows:auto 1fr; gap:16px 22px; align-items:start;
+  }
+  .rpt-form{ grid-area:form; }
+  .rpt-actions{ grid-area:actions; }
+  .rpt-preview{ grid-area:preview; min-width:0; }
+  .rpt-title{ display:flex; gap:12px; align-items:flex-start; margin-bottom:20px; padding-bottom:16px; border-bottom:1px solid var(--line); }
+  .rpt-title-ic{ flex:none; width:40px; height:40px; border-radius:11px; display:grid; place-items:center;
+    background:linear-gradient(135deg,#5b3fb5,#e63429); color:#fff; box-shadow:0 6px 16px rgba(91,63,181,.35); }
+  .rpt-title-ic svg{ width:20px; height:20px; }
+  .rpt-title h2{ margin:0 0 3px; font-size:16.5px; font-weight:600; }
+  .rpt-title p{ margin:0; font-size:12.5px; line-height:1.45; color:var(--text-dim); }
+  #panelReport .field label{ display:flex; align-items:center; gap:9px; }
+  .rpt-n{ flex:none; width:21px; height:21px; border-radius:50%; display:grid; place-items:center; font:600 11.5px 'IBM Plex Sans',sans-serif;
+    color:#fff; background:linear-gradient(135deg,#5b3fb5,#e63429); }
+  #panelReport .text-input:focus-within, #panelReport .select-input:focus-within{ border-color:var(--violet); }
+  .rpt-chip{ margin-top:9px; display:flex; align-items:center; gap:8px; font-size:12px; color:var(--text-dim); }
+  .rpt-chip b{ font:500 11.5px 'IBM Plex Mono',monospace; color:var(--violet); background:var(--violet-dim); border-radius:6px; padding:3px 8px; word-break:break-word; }
+  .rpt-rep{ margin-top:10px; display:flex; align-items:center; gap:12px; padding:10px 12px; background:var(--base); border:1px solid var(--line); border-radius:10px; }
+  .rpt-av{ flex:none; width:38px; height:38px; border-radius:50%; display:grid; place-items:center; font-weight:700; color:#fff; background:linear-gradient(135deg,#5b3fb5,#e63429); }
+  .rpt-rep b{ display:block; font-size:14px; font-weight:600; }
+  .rpt-rep span{ font:400 12.5px 'IBM Plex Mono',monospace; color:var(--text-dim); }
+  .rpt-actions{ display:flex; flex-direction:column; gap:10px; }
+  .rpt-msg{ order:2; min-height:17px; font-size:12.5px; color:var(--text-dim); text-align:center; }
+  .rpt-btns{ order:1; display:flex; flex-direction:column; gap:10px; }
+  .rpt-btn{ display:flex; align-items:center; justify-content:center; gap:9px; width:100%; min-height:50px; padding:0 16px; border:0; border-radius:12px;
+    font:600 14.5px 'IBM Plex Sans',sans-serif; color:#fff; cursor:pointer; -webkit-tap-highlight-color:transparent;
+    transition:transform .12s, filter .15s, opacity .15s; }
+  .rpt-btn svg{ width:19px; height:19px; flex:none; }
+  .rpt-btn:hover{ filter:brightness(1.08); }
+  .rpt-btn:active{ transform:scale(.97); }
+  .rpt-btn:focus-visible{ outline:2px solid var(--violet); outline-offset:2px; }
+  .rpt-btn.dl{ background:linear-gradient(135deg,#5b3fb5,#e63429); box-shadow:0 8px 20px rgba(120,50,150,.32); }
+  .rpt-btn.wa{ background:#1fa855; box-shadow:0 8px 20px rgba(31,168,85,.25); }
+  .rpt-btn:disabled{ opacity:.65; cursor:wait; }
+  .rpt-btn.busy svg{ display:none; }
+  .rpt-btn.busy::before{ content:""; width:17px; height:17px; border-radius:50%; border:2.5px solid rgba(255,255,255,.35); border-top-color:#fff; animation:rptSpin .7s linear infinite; }
+  @keyframes rptSpin{ to{ transform:rotate(360deg); } }
+  .rpt-preview-head{ display:flex; align-items:center; justify-content:space-between; margin:0 2px 10px; font-size:12.5px; color:var(--text-dim); }
+  .rpt-preview-head b{ color:var(--text); font-weight:600; display:flex; align-items:center; gap:8px; }
+  .rpt-dot{ width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 0 3px rgba(37,211,102,.18); }
+  .rpt-preview-head span{ font:500 11px 'IBM Plex Mono',monospace; padding:3px 8px; border:1px solid var(--line); border-radius:6px; }
+  .rpt-stage{ background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px; }
+  #rptFit{ overflow:hidden; border-radius:6px; }
+  #rptScaler{ width:794px; transform-origin:top left; }
+  @media (max-width:760px){
+    #panelReport .rpt-grid{ grid-template-columns:1fr; grid-template-areas:"form" "preview" "actions"; grid-template-rows:auto; gap:16px; }
+    .rpt-stage{ padding:8px; }
+    #panelReport input, #panelReport select{ font-size:16px; }
+    .rpt-actions{ position:sticky; bottom:0; z-index:5; margin:0 -20px -60px; padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));
+      background:rgba(27,33,41,.9); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border-top:1px solid var(--line); gap:6px; }
+    .rpt-btns{ flex-direction:row; }
+    .rpt-btn{ font-size:14px; padding:0 8px; }
+    .rpt-msg{ order:0; }
+    .rpt-btns{ order:1; }
+  }
+  /* the A4 sheet itself stays white / print-styled so the PDF looks the same */
+  #rptSheet{ background:#fff; color:#23243a; width:794px; min-height:1123px; margin:0 auto; box-shadow:0 12px 40px rgba(0,0,0,.35); display:flex; flex-direction:column; font:14px Inter,"Segoe UI",Roboto,Arial,sans-serif; position:relative; overflow:hidden; border-radius:4px; text-align:left; }
+  #rptSheet *{ box-sizing:border-box; }
+  #rptSheet .hd{ padding:26px 36px 0; display:flex; justify-content:space-between; align-items:center; gap:20px; }
+  #rptSheet .hd img{ height:70px; display:block; background:none; padding:0; border-radius:0; box-shadow:none; width:auto; }
+  #rptSheet .co{ font:700 11px Georgia,serif; margin-top:4px; letter-spacing:.4px; }
+  #rptSheet .addr{ display:flex; gap:22px; }
+  #rptSheet .addr div{ font-size:9.6px; line-height:1.55; color:#444; border-left:3px solid #e63429; padding-left:9px; max-width:190px; }
+  #rptSheet .addr div+div{ border-color:#3f2a77; }
+  #rptSheet .addr b{ display:block; font-size:10.5px; color:#23243a; margin-bottom:2px; }
+  #rptSheet .cn{ margin:14px 36px 0; padding:8px 14px; background:#f6f4fa; border-radius:8px; font-size:10.5px; color:#23243a; display:flex; justify-content:space-between; gap:10px 18px; }
+  #rptSheet .cn b{ color:#fff; background:#3f2a77; border-radius:4px; padding:2px 7px; margin-right:6px; font-size:9.5px; }
+  #rptSheet .cn div+div{ border-left:1px solid #cfc9e3; padding-left:18px; }
+  #rptSheet .band{ height:30px; margin-top:16px; background:#e63429; position:relative; }
+  #rptSheet .band::after{ content:""; position:absolute; inset:0 0 0 52%; background:#3f2a77; clip-path:polygon(7% 0,100% 0,100% 100%,0 100%); }
+  #rptSheet .band::before{ content:""; position:absolute; inset:0 0 0 40%; width:14%; background:repeating-linear-gradient(115deg,#fff 0 5px,transparent 5px 14px); opacity:.9; clip-path:polygon(12% 0,100% 0,88% 100%,0 100%); z-index:1; }
+  #rptSheet .bd{ padding:24px 36px 20px; flex:1; }
+  #rptSheet .bd h2{ font-size:24px; margin:0 0 14px; letter-spacing:-.3px; color:#3f2a77; display:flex; align-items:center; gap:10px; font-weight:700; }
+  #rptSheet .bd h2::before{ content:""; width:6px; height:26px; border-radius:3px; background:linear-gradient(#e63429,#3f2a77); }
+  #rptSheet .meta{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:0 0 18px; }
+  #rptSheet .meta div{ background:#faf9fc; border:1px solid #e6e3f0; border-radius:8px; padding:9px 11px; font-size:13px; }
+  #rptSheet .meta b{ display:block; font-size:9.5px; color:#6a6e86; font-weight:600; margin-bottom:2px; }
+  #rptSheet table{ width:100%; border-collapse:separate; border-spacing:0; margin:6px 0 14px; font-size:13.5px; border:1px solid #e0dcec; border-radius:8px; overflow:hidden; }
+  #rptSheet th{ background:#3f2a77; color:#fff; font-weight:600; }
+  #rptSheet th, #rptSheet td{ padding:7px 10px; text-align:left; }
+  #rptSheet td{ border-top:1px solid #ece9f4; }
+  #rptSheet tr:nth-child(even) td{ background:#faf9fc; }
+  #rptSheet h3{ font-size:14px; margin:16px 0 4px; color:#23243a; border-bottom:2px solid #e63429; display:inline-block; padding-bottom:2px; font-weight:700; }
+  #rptSheet p{ margin:0 0 8px; line-height:1.5; }
+  #rptSheet ul{ margin:6px 0 8px 18px; padding:0; line-height:1.6; font-size:13.5px; }
+  #rptSheet .note{ font-size:13px; color:#555; line-height:1.5; }
+  #rptSheet .cta{ margin:14px 0 8px; padding:8px 14px; border-radius:8px; background:linear-gradient(120deg,#3f2a77,#e63429); color:#fff; font-size:13px; line-height:1.45; }
+  #rptSheet .cta b{ font-size:13.5px; }
+  #rptSheet .two{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:8px; }
+  #rptSheet .two>div{ background:#faf9fc; border:1px solid #e6e3f0; border-radius:8px; padding:2px 14px 8px; }
+  #rptSheet .two h3{ margin-top:10px; }
+  #rptSheet .disc{ font-size:14px; color:#444; line-height:1.55; border-top:1px dashed #bbb; padding-top:10px; }
+  #rptSheet .ft{ background:#3f2a77; color:#fff; font-size:9.5px; padding:10px 36px; display:flex; justify-content:space-between; gap:16px; border-top:4px solid #e63429; }
 </style>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -628,7 +734,7 @@
 
   <header>
     <h1>Selmex Price Calculators</h1>
-    <p>Choose a calculator, enter the inputs — pricing is worked out automatically</p>
+    <p>Choose a calculator or test report — pricing and documents are worked out automatically</p>
   </header>
 
   <div class="switcher">
@@ -639,6 +745,10 @@
     <button type="button" class="tab-product" id="tabProduct">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
       Other Products
+    </button>
+    <button type="button" class="tab-report" id="tabReport">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M9 13h6M9 17h4"></path></svg>
+      Test Report
     </button>
   </div>
 
@@ -948,6 +1058,66 @@
     </div>
   </div>
 
+
+  <!-- ==================== PRODUCT TEST REPORT ==================== -->
+  <div class="calc-panel" id="panelReport">
+    <div class="rpt-grid">
+
+      <div class="card rpt-form">
+        <div class="rpt-title">
+          <div class="rpt-title-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M9 13h6M9 17h4"></path></svg></div>
+          <div><h2>Product Test Report</h2><p>Pick the party, product and sales person, then download the PDF or send it on WhatsApp.</p></div>
+        </div>
+
+        <div class="field">
+          <label for="rptParty"><span class="rpt-n">1</span>Party name</label>
+          <div class="text-input"><input id="rptParty" type="text" placeholder="e.g. ABC Packaging Pvt. Ltd." autocomplete="organization" enterkeyhint="done"></div>
+        </div>
+
+        <div class="field">
+          <label for="rptProd"><span class="rpt-n">2</span>Product</label>
+          <div class="select-input"><select id="rptProd"></select></div>
+          <div class="rpt-chip">Code <b id="rptCode"></b></div>
+        </div>
+
+        <div class="field">
+          <label for="rptSp"><span class="rpt-n">3</span>Sales person</label>
+          <div class="select-input"><select id="rptSp"></select></div>
+          <div class="rpt-rep"><div class="rpt-av" id="rptAv"></div><div><b id="rptRn"></b><span id="rptRp"></span></div></div>
+        </div>
+      </div>
+
+      <div class="rpt-actions">
+        <div class="rpt-btns">
+          <button type="button" class="rpt-btn dl" id="rptDl">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="M7 11l5 5 5-5"></path><path d="M5 21h14"></path></svg>
+            <span>Download PDF</span>
+          </button>
+          <button type="button" class="rpt-btn wa" id="rptWa">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.05 4C7.17 4 3.22 7.9 3.22 12.7c0 1.55.4 3.06 1.18 4.4L3 21l4.02-1.35a9.15 9.15 0 0 0 5.03 1.5h.01c4.88 0 8.84-3.9 8.84-8.7a8.6 8.6 0 0 0-3.3-6.13Zm-5.55 13.38h-.01a7.6 7.6 0 0 1-4.32-1.35l-.3-.2-3 1 .95-3.14-.2-.31a7.3 7.3 0 0 1-1.03-3.7c0-4.03 3.25-7.31 7.25-7.31a7.2 7.2 0 0 1 5.13 2.14 7.2 7.2 0 0 1 2.12 5.17c0 4.03-3.25 7.7-8.59 7.7Zm4.03-5.53c-.22-.11-1.3-.65-1.5-.72-.2-.07-.35-.11-.5.11-.14.22-.57.72-.7.87-.13.14-.26.16-.48.05-.22-.11-.94-.35-1.79-1.13-.66-.6-1.11-1.34-1.24-1.56-.13-.22-.01-.34.1-.45.1-.1.22-.26.33-.4.11-.13.14-.22.22-.37.07-.15.04-.28-.02-.4-.07-.11-.5-1.23-.68-1.68-.18-.44-.36-.38-.5-.39h-.43c-.14 0-.38.05-.58.28-.2.22-.76.75-.76 1.83s.78 2.12.89 2.27c.11.14 1.53 2.4 3.75 3.33.52.23.93.36 1.25.46.52.17 1 .14 1.37.09.42-.06 1.3-.53 1.48-1.05.18-.51.18-.94.13-1.03-.05-.09-.2-.15-.42-.26Z"/></svg>
+            <span>WhatsApp</span>
+          </button>
+        </div>
+        <div class="rpt-msg" id="rptMsg" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="rpt-preview">
+        <div class="rpt-preview-head"><b><i class="rpt-dot"></i>Live preview</b><span>A4 · PDF</span></div>
+        <div class="rpt-stage"><div id="rptFit"><div id="rptScaler">
+          <div id="rptSheet">
+            <div class="hd"><div><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCACGAWgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD7LHSigdKKACiiigAooooAKKKKACiiigAooooAKKM1S1PVtK0yMyalqVnZIOS1xOsY/UihauyAu0V5/rPxo+GOlbhP4tsp3X+G1DTk/wDfAIrita/ad8FW2V0zStZ1Fh0JjWFD+LHP6V1U8FiKnwwf3EucV1PdaK+U9a/an1uQldH8L6dag9Gurh5j+Shaw/8Aha/x08VHy9Givgj9Bpuk5H/fZVv511RyfEWvO0fVke1j0PsisfWfFXhnRgTq3iDS7HHUT3SIfyJzXyc3w6+PvizDarJq/lt/0ENUEaj/AIAG/pWvo/7LfiadhJq/iPSrMH7wgjedvzO0U/qGHh/Err5ahzyeyPZNZ+PPwv03cB4h+3OP4bO3kkz+ONv61xWs/tS+HISy6R4a1W89GuJEgU/luNTaT+zD4Ps18zWfEGrXgHLbDHAn8if1q+fB37PPhEZ1CTQWlTr9t1A3D/8AfG4/yqoxy9O0VKbC8+uhw1v+1Vqv21jP4QsWtuyR3rCQfiVIP5Cuu0X9p/wfcYXVdF1jT2PUoqTqPxBB/Srv/Cd/s7X/APxKJF8O+SnC+ZpJSP8ABjGAPrR/wrD4DeKl36RJpiu/Q6bqm0j/AIBuIH5Vc1g1/Eoyj9/6i97ozqdG+Nnwx1TaIvFVrbO38F2jwEfi4A/Wuz0vW9G1VA+l6tYXynvb3CSf+gk14TrP7Lfh+bLaP4o1O0z91bmJJ1/MbTXGar+zH41sWM2j63pF4V5X5pLeT+RH61l9XwNT4Krj6ofNNbo+uaK+NR4W/aH8JcWR8RNEvQWl8LlP++Nx/lUkXxu+MvhpxHrtsZAvBXUtKMRP4qEo/smUv4VSMvmHte6Psaivl7Rf2qbsYGseEbeUd3s7wr/46yn+ddrov7S3w/vNq38GsaYx6mW3Eij8UJP6VjUyzFQ3g/lr+RSqR7ntlFcTo3xa+G+rELZ+MNLDnos8vkN+UmK66yvrK+iEtldwXMZ6NDIHH5g1xzpzh8SsUmnsWKKKKgYUUUUAFFFFABRRRQAUUUUAFFFFABRRRQACiiigAooooAKK53xz428M+CtO+2+ItUhtAwPlRfellPoiDk/y9a+fPGX7UGpTytbeENBitkJ2pcX58yRvcRqcD8Sa6sPgq+J/hx079CZTUdz6lqK5ube1iMt1PFBGOrSOFA/E18djVf2iPGi+Zbf8JIIJOhghFlER7Nhcj8altf2ffirr0om1y9tLct1a+1Bp3/8AHQ3866/7Npw/i1or01I9o3sj6T1r4pfDzRyVvvGGkqw6pFOJm/JMmuJ1r9pP4d2W5bIatqbDp5NrsU/jIV/lXG6J+ysow2s+MCfWOzswP/HmY/yrq4fgL8JPD8ay65dzzBeS2oakIVP4Ltp+zy6G8pSfkrBebOQ1v9qmXBXR/CCJ6PeXmf8Ax1V/rXLzfHn4ueIpTFoVrDDu4CafprTMPxbdXrQ1v9nTwgCLf/hGDIneC2+1v/30Ax/WmN+0L4UP+i+FPC3iHWWHCpaWQRP5k/pXRD2aV6WGb85f1YTu95HkraD+0V4tH+lHxKsb9RPdizT/AL5yv8qt6Z+zP481JxPrOsaTZluW3yvcSfoAP1r04/EX4zay2PD/AMJTYI33ZNUuNuPwOynLon7ROuL/AKd4q8PeHYm6paQiRx+O0/8AoVV9crx2cIeln+VxckX3Zh6N+yzokW1tX8Vajdeq2sCQj823Gt0fCf4GeFhv1mWyZk6nU9V5/wC+dyg/lTD8CdY1YhvFvxT8TaoD96KFzEn5FmH6VsaN+z38MdPYPNpFzqUnUteXbtn8FKj9K5amLcvjryforf5fkUo9kZZ+I/wB8KKE0saOZE4A0/TN7H/ge3B/Ooz8fl1E+V4Q+HfijWz0VhB5afmoavTtG8D+DdHC/wBmeF9HtWXo6Wabv++sZroFVVUKoAA6AVyyq4e9+Vy9X/kv1KtLueIf8Jb8f9bH/Ep+HulaJG3STULjcw/DcD/47Tv+EK+POtj/AInXxK0/SIm6x6bbZZfbIVT+te3UUvrfL8EIr5X/ADuPl7s8Rj/Z406/fzfFfjfxPrsnUh7jYp/A7j+tdJovwL+F+l4KeF4btx/FdyvNn8CcfpXpVFTLGV5K3O/lp+QckexzVz8P/A1zZrZzeENCaBRhU+wxjH0wMiuP1n9n74X6iS6aHNp8h/is7p0x9ASR+leq0VEMRVh8MmvmNxT6HiI+At9pJLeEfiZ4m0jH3Y5JPMQfgpX+VB8O/tD6IP8AiXeNNB1+JeiXsGxz+O3/ANmr26itfrtR/HaXql/w5PIuh4gfH/xt0TjXvhVFqaL1k0u5zn3wC5/Slj/aF0GE/Z/Fng7xLohPDC4tA6frg/pXt2KZNFFNGY5o0kQ9Vdcg/gaXtqMvipr5Nr87js+54w3ij9nfxco+2f8ACN+a/U3Vn9mf/vsqv86ZL8EPg54kUy6JcGLdyG03VPMH5MXFeha38N/AWs5Oo+EdHlZurraqj/8AfS4P61xep/s6fDe5cy2Ntqeky9Q9petwfo+6t4YinH4Kk4/j+qJcW90jjNZ/ZXtG3No3i+4j9EvLRX/8eUr/ACrkL/8AZz+JWjSefomo6ddMvKm1vHt5P/HgB+tep/8ACmfGejjPhP4ua7bKv3Yb0GZP/Qsf+O0G1/aP0I/u9R8MeJol6CRBE5/RP512Qx1dLStGXqrfp+pLgux5IP8Aho3wn0Hil44/pfJj/wAfqez/AGiPidokvk65YWFyR1W7snt3/wDHSv8AKvU/+FrfFDRiR4l+D2oSIv3pdNmMg+uAG/nTk/aB+Ht6PsnifRtX0tjw0eoaeJFH5ZP6VXtJVPjoRl/h/wCBcVrbSOY0b9qi3YKuseEJk9Xs7wP/AOOso/nXbaL+0X8Nb/atzeahpjHqLq0Ygfim4VS/4xy8Xnj/AIRUSv8A9uT5/wDHDUN5+zt8M9YhM+i3+o2oPKta3qzJ/wCPBv51hNYC9pwlB/13KXP0dz0jRPiL4E1nA03xbo87HohulR/++WIP6V00UscqCSJ1dD0ZTkH8a+Ytb/ZXuhk6P4uglHZLy0K/+PKx/lXMTfBH4yeGpDJoc/mheQ2m6oYj+TFKj6nhKn8Otb1Vg55LdH2PRXxqfGnx/wDA436qNbNunU6hZ/aIvxkwf/Qq7fwP+1BBLIlv4x0PyATg3mnkuo9zG3OPoT9KmeU10uanaS8mNVV1PpOiszw14g0XxLpcep6FqVvqFo/SSF84PoR1U+xwa0681pp2ZoFFFFIAooooAKKKKACvJ/j78XrT4f2I0zTFiu/EVym6KJuUtkPSST+i9/pXa/EnxVaeC/Beo+IrsBhaxfuoycebKeET8WI/DNfKnwR8F33xc+IV/wCJPFLvcadBMJ79ycfaJW5WEei4HIHRQB3FejgcNCSlXrfBH8X2M5yey3D4c/C7xl8XtVfxT4l1O5t9OmbL39x80twAfuwqeAo6Z4Udgele2OPgz8FbZUkSzj1MKDyv2m+k9/Vc/wDARVf4neONbu/EcXws+FkMS6sIwt7eoAItNiAAwMDCkDHPbIAG48b/AMNPg14X8JbdRvo/7e15zvn1G+HmNvPUorZ2/XlvetsRiZVEnWdo9Irt5/18hRjbY5n/AIXL4114Z8D/AAp1e8gY/JdX7GKNvfpj/wAeqRT+0hrpzt8L+GI29f3rqP8AyJXtuBjFB4FcX1iEfgppet3+en4F8r6s8QPwg+IWs5Pin4v6uyt96HT4zEv6MB/47VzTf2cfh9FIJtUfWdZm6s13enn/AL4Cn9a3/iJ8XfDHg67bT5DNqOop9+2tsfu/Z2PCn25PtWFZ/GTW5rRdQb4ZeIP7OYbhcRZf5fUfIMj8awlm0ovlU7eit+SPVpZDjalJVlT917NtK/pdq/yOy0T4Y/D7RsGw8IaQjDo8luJW/wC+nya6u3t4LaIRW8EcMY6LGoUD8BXGeFvip4J8QWzSQ61DZTIpaS3vSIZEx168H8Ca0vh94vsfGmiy6tpsM0VvHdSW483GX24+YY7HIrJ4hVX8V7+dzmq4DE0FJ1Kbjy2Turb7ffY6WgV5P4i+NlhoF61tq3hPxFaHe6xtLCiLKFONyknkf41mf8NFeGP+gJrP/kL/AOKrB4ujF2cj0KXDmZ1oKdOi2n1Vv8z2uivKR8ZVNkt8vgPxcbVl3CYWY2keuc9Pesr/AIaJ8M5wdE1kEdeIv/iqcsXRjvIVPh7Mqt+Sk3btZ/qe10Vy/wANvGlj440KXVtPtbm2jiuGgKXG3dkBTn5SRj5hXK+LPjJZeGdSltNV8LeIYVWZ4op2hRY59pxuQk8jv9DVuvTjFTb0ZzUsrxdWvLDQg3NbrS56lRXin/DRXhnvoms/+Qv/AIqu98AeNT4uEskfh7WdMgWNZI5r2EIkwbP3CDz0z+IqaeJpVHaLuaYvJMfg6ftMRScV52OuoorL8U6tJomizalHpl7qbRbcW1mm+V8kDge2c/QVs3ZXZ5sIOclGO7NSivGLr9oLQLS5ktrrw7r0E8TbZI5EjVkPoQW4NLZftCeGLi8gtzpGrRCWRYy7+XtTJxk4boM1z/XKF7cx7X+rWa8vP7B2+R7NRTJJFjjLuwVVBJJ6AV4zL+0R4YSV1Gjaw6hiAwEeGGeo+atKtanS+N2OLA5Zi8e2sNTcrb26XPaaK8Zs/wBoHQby6jtbTw5r1xPKdscUSRszH0ADZNdnrHjmbTfDFhrbeE/EE/2rcZLWK3BmtgM8yLnjpShiKU03F3saYjJsdhpxhWpuLlte3+Z2dFeKf8NFeGP+gJrP/kL/AOKq3pfx30vVbg2+l+E/El9MF3FLeFJCB6kBuBULGUG7KR0z4azWnHmlQaXfT/M9gorx/U/jvpmlyiLU/CfiSxc9FuIEjJ+mTzT/AA/8ePD+s67Y6Rb6PqqS3twkCM/l7VLHAJw3Tmn9bo35ebUj/V7M/Zur7F8q1vpb8z13FV76xsr6IxX1nb3UZ6rNGHH5GqnifVZNF0OfUotNvdSeLbi2s03yvlgPlHfGc/QV5Zd/tA6FZ3MlteeHNetp4zh4pUjRlPuC2RV1K9Ol8Tsc2CyrF45N4eDlbtY67WvhF8NtXLNd+D9LV26tbxmA/nGRXIXf7OXgxJDNoWq+INDmzlTa3uQPzGf1qP8A4aK8M/8AQE1n/wAhf/FV3+ieMJtU8J3uvjw1rdsbYMUs5oQJ5wFBBRc85zgfSt6OZyelOoysZkeNwaUsRScb6K9jz0fC/wCLGinPhv4vXVwi/di1OAyD6ZJf+VL/AGj+0XoeftOi+GvEsS9Wgk8pz+ZT+VWLj9oDQ7a9eyufDXiCG6R9jQvHGrhvTaWzmvS/Buut4i0RdTfSdR0vc7KIL6PZJgfxY9D2q4ZlGq7WjL5f5WM8Xk+LwcFUrwcU9tVqeU/8L01TQ3WPx98Nte0OInDXUS+bF+oAx9Cas6h4M+EPxk02TUdCmtYb/GWudPAhnjP/AE1iIGf+BD6GvZZY45Y2jlRXRhhlYZBHoRXkXxD+C1hdXR8SeALg+F/EsBMkb2p8uCY/3WUcLn1Ax6g100q1LmvG8Jd0218+v5+h5zT9TwXXNC+IPwF8WR6lZXRazmfbHdRAm2u1H/LOVOzex57qa+ovg/8AEfSPiJ4e+3Wf+j38GFvbNmy0LHuPVDzg/h1Fcr8OPGFt8SNK1b4e/EPSYrfxDZoYr+ykXaLhRj96noQcHjpkEcHjwe8h1r4C/GZHieWexU7lPQXlmx5U9twx+DKD0r0Jw+vJ06itVjs/5kQvc1Wx9s0VW0q+tdT0y11GylWa2uolmhcdGRhkH8jVmvBNgooooAKKKKAPmf8Abd191TQPDEchCN5l9OoPXHyJn83rsvDbRfCT9mddUEarfix+1tuH37qfGwH6FlH0WvIP2wZDN8Y7eCQ5RNNt0A9i7k/zr1b9r0+V8JdOsYxthn1S3ibHQKEcgfoK91wToYej0k22Y/abNz9mnwgfD/gGLWtQDS63r+L69nk5ch/mRSfocn3Y16nUVnClvZwwRKFjjjVFA6AAYFS141Wo6s3N9TVKysFYvjrVX0Pwbq+rxDMtpZySx/7wU4/XFbVZfi3Sl1zwzqWju2xb22kg3f3SykA/gaxlfldtzag4KrF1Phur+nU+E5J5Zrh7m4czTSOZJGc5LsTkk/U19n/Dbx34d8YaVAdNuoorxIwJrF2CyREDkBe6+hHFfHGs6be6PqdxpepQNBd2zmOVGGMEf0PUHuKrW801vOk9vLJDKhykkbFWU+oI5FfNYXFyw0ndb7n7pn3D1DPKEHCfK4/C1qrO3Ttoj6e+P3wwstd0i58SaLapDq9qhlmSNcC6QDJyP74HIPfp6VP+ylg/DB/Q6lN/6CleZ/D745+IdGaOz8RKdasOhkYgXCD2bo/0bn3r6B+GieFD4YjufByRJpl1K8+1GbiRvvAgnKnjGO1erh3RrVva09HbVH53nVHMcty7+z8YuaPMnCS1VrO67+ifmeW/tgKP7J8ONjn7TMM/8AWvnZAC6/UV9Fftgf8AIH8O/wDX1N/6AtfOqnDA+hBrzMx/3l/I+84KV8kh6y/Nn33Yqq2cIAwBGoAHbivH/ih4I8O/EPw/feIvCSx/2vYyyxM8UZQXLxnDxsCBlvRvXuRVbxd8fdAtNFe28Nw3d5qLRbY3lhMccRxjcc8nHoB+Nbf7LjNJ8LBJIxZ21C4ZmPUkkZNexKpSxEvY76H5tQwGYZPQ/tJpwakkk9L3u3ddtEUv2TP+Sd3oPBGqSAg/9c46q/tdqP8AhDtHbAyNR4P/AGzavUfCXhnS/DEF7BpUckcV5eSXkiu+QHfGdvoOOleXftd/8ibo/wD2Ef8A2m9TWpung3B9EdGWYyON4khiIKylO/4HzO/3T9K+9fDyqug6eoGALWIAf8AFfBTfdP0r728P5/sOw/69ov8A0AVx5PvP5H0fiR8OH/7e/wDbS9QRRRXtn5YfJnxY0k3/AIw+IV8i5fTbi0mOP7jAI3/oQP4V5eemAcV9H6PpSa78Ufito7D/AI+7JIh7MU4P54r5xdXRmRxtdTtYehHWvmMbTs1Pu3+DP3fhfGe0pyw7+xGm/lKnH9Uz6u1/xl/xjsfEYlxcXOlrADnnzm/dH8Qdx/CvnDx1o/8AYd9punsu2QaVbTSj0eRS5/8AQsfhXSeFtVk8SeFfDXw3BYmTX/Mlx/zwwD/NpD+FTftMKsfxZulRQqiztwAOwC1viqntqXP2svn1/Q8nh/B/2ZmLwn8zqS/7dTUYf+3EH7OSq3xe0nIBwk5H18pq+viBgV8hfs3/APJXtL/65T/+imr6+PQV25V/Afr/AJHy3iD/AMjSP+Bfmz4F1RQup3agYAnkA/76Ne7/ALHyIX8SvgbsW4z7fvK8J1X/AJCt5/18Sf8AoRr1D9n3x54f8EQ65JrklypufJMQhgMhbbvz04HUda8vBSUcSnJ2Wp9/xRQq4jJJU6UXKT5dFq90fRfjGTw1NFZ6H4jignTVZjb28EsZcSPgnAwPlOB14+tfOeseB38C/G/w5bQM8umXeowy2cj8nHmDchPquRz3BBrUf4it4++NnhI2ttJa6ZZXmII5CN7sw5dscDoAB2/Gve/E3hfS/EM2lz6hHIZNMu1u7Zo32kOPX1B4yPYV60lDF3lH7L0f3H51SqYnhxxpV72qwlzR7Xul81pf5o2wMjmvD/2p/BwvNIh8XWUI+0WWIrzaOXhJ4Y/7rfo3tXuAqvqtlbalptzYXcYlt7mJopUP8SsMEfka669JVqbg+p87lOYzy7FwxMPsvXzXVfNHwIa+u/hd4/sdS+FH9v6tcrHJpURi1A553IBg49WGCPc4r5f8c+Hrjwr4rv8AQbkljayYjc/8tIzyjfipH61a+HqrqXiCy8M3+pSWejapewi9VT8shUnYD9ScZ989q+fwdaeHquPfT5n7JxHluHznAQrqWkfeTX8trtLza280j3v4L+HZfEfiC/8Ain4gs1S41GUnTIHH+piA2h/rgAA+gJ717IBiorSGG2to7e3jWKGJQiIowFUDAA+gqWvoqVNU42PxjH42WMrOo9Fsl2itEvkgooorQ4jw79pnSpvD11ovxX0OPy9S0a6jjvSnHnW7HGG9eTt+j+wqv+1bo9p4n+Eun+MrBQ7WJiuI5B1a3m2gj8yh/A16L8c7aK7+EPimGYAqNNlcZ9VG4fqBXB6Uf7R/Y4b7US23w/KAT/0zLBf/AEEV6eGqNRp1OsZW+T1t+ZnJboufsha++rfCoabNIXl0i6e2GeojOHT/ANCI/CvZK+aP2HZX8vxXBn5A1q/4kSD+lfS9ZZlBQxU4rv8AnqOm7xQUUUVwlhRRRQB8k/tr6bJb+O9H1dFIS704xBv9uNyf5Otel/G2I+N/2ao9asf3kkdrbamu3k/KB5n5Bn/KtH9qfwfJ4o+GU13ZwmS/0d/tkSqMlowMSKP+A/N/wEVx37IPjO11Xw1d/D7VWSSS3V5LRJORNbv99PfaSTj0b2r24zc8HTqx3pvX0MrWk13PaPhlr8XijwDouuQsG+1WiGTB+7IBtcfgwIro6+ePBepTfBD4g3PgrX3dfB+rzmfR79/uW7HqjHsOgPoQG6E19DI6uoZGDKRkEHIIrzMTS9nK8fheq9P+B1Li7oWsXx1q8ugeD9V1qCJJpbK2eZI3JCsVGcHHatquT+Mf/JLPEn/YPl/lXJUdoNo6sHCNTEU4S2bS/E5NNB8M/GnwLYa9eW4s9UaMxtcWx+eCRThkOfvLnkA9iMYzXjXjr4N+L/DAkuYbcaxYLk+faKS6j/aj6j8Mipfgx441T4f3CzalYXreG9Rb538ltquOPMjJ4J7EDqB6ivqHQ/Emg67YJe6Xq9ndQsM7klGV9iOoPsa8yFOjjYJy0kfd4jG5lwxiZQoPnw7b5U9V6X6NbW+dj4SPWvc/2RdVuU17WNEMjG2lthdKvZXVgpI+oYfkK5L9op/D8nxKnbQGt2UwJ9saDGwz5O7pxnG3OO/vmvQ/2TvC93aw6h4qu4niiukFtabhjegOXce2QoB9jXHhKUoYvli72PpuI8fSxXDzr1Y8rmlZPe91/wAP6D/2wP8AkD+Hf+vqb/0Ba+dU++v1FfQv7X1zA+n+HrdZo2lE8zlAwJA2qM4+tfPKkB1J6A81GY/7y/kdPBSaySHrL82fbnirwb4f8V+HzZapp8Du8WIrgIBJE2OGVuvHp0Ncz+zbZXGm/DuawukZZrfU7mNsqRkqwGR7cV3unajp82lwXMd9bNA8SsHEo2kEdc15l8XvjBo+g6XcaZ4cvYb/AFmZTGrwsHjts8Fiw4LDsB3617dR0qb9rJ2svvPynAxx2NpvLqMXJSkn5Raur+S119DtPB3jO18T694g02ztnVNGuVt2n3grMxzkgdsFSK89/a7/AORM0j/sI/8AtN6qfshBjoviGd2Zme8iBYnJJ2E5/Wpf2ubq3PhbR7UTRmc35fYG+baI2BOPqRWFSq6mDc5dV+p7GBwMMFxNTw1PaMkv/JdX9582N90/SvvbQP8AkB2H/XtH/wCgCvglvunHpX3V4a1XTZvC+n3kd/bGBrSNvM81cD5B1Oa5ModnP5H0HiPFuOHaXWX6GpfXMNnZzXdw4jhhjaSRj2UDJP5CuP8Ag34yu/HPhm51m7tILXZeyQRJEScooUgnPf5q81/aD+Kmn3OkT+E/DV2t01x8t9dQtlFTvGrDqT3I4xx346T9lp4rf4VSzTSJGn9oTMzO2ABhBya71iVPEezi9Enc+Rnkc8Nk7xleNpSlFRvvazu7ef6eYz4af8l++IX+7B/IV4P8Y9I/sP4ma7Yqm2NrkzxDttk+cf8AoRH4V658JPE2l3nx68YyrdwrDqI22js4Al8tgvynvkZI9qxf2ttG8jxDpGuovy3du1vIf9qM5H6P+lcOJiqmGcl0k/zPrMjrTwmewo1FbnpQXzUIv9GjL/ZX0Y3/AMQpdUdMx6baM4PpI/yL+m+qP7Tg/wCLt3X/AF5wf+g16n+ynpC6f4Eu9YlXY+o3RIY8fu4/lH/j2+vJ/wBpS5gufizfNbzJKqW8CMUbIDBeR9eazq0+TAx83c7MvxjxfFdZraMXH7rX/G439m/H/C3dL/65T/8Aopq+vewr48/Z5ube1+LOkyXMqRIwmjDMcDcY2AGfc19fS3EEUJlkmjSNRkuzAAAd812ZU/3L9T5rxBi/7Uj/AIF+bPgvVR/xNbz/AK+JP/QjXun7ItvBcReJknijlRvs4KuoYEfvOxrwnUnSTUbqRCCrzOyn1BYkV7n+yFeWsNx4htpbiOOaRYHRGYAsBvBI9cZH515uA/3lfM+54uT/ALCnb+7+aNzxn4F07QvjD4O17Q7IW0F5fmO5hhTEaOFJDgDhcjOe3Feh/EfxnaeC9Jtr24tnupLq7S2ihRwpYt1OT2A5rQ8ReKPDugWb3WraxZ2qKM4aUbm9go5J9gK+XPiN48l8f/ELSngSSHS7W6jis4n+8d0i7nYep447ACvVr1IYZPlesnsfnmWYLFZ7Om8Qm6dKLTk76pXaV++tvQ+vR0rF8beIrDwr4Zvdc1Bv3VsmQmeZH6Kg9ycCtW4uIbeJpJpo4kXks7BQB9TXz74u8T6X8S/jDovhb7fGvhuynZ5GLYS8mVSSAe4ONo+rY6iumvWVOOm70R4uU5c8ZVcpJ+zgnKTXZdPV7L/gHJ+OPBev3/gI/E3V3kbUb+78+4g7RWz4EZA7Y449CPSvL1JVgysVYHIIPIPrX3pq1hYanolzp14iNZ3MLQyLwBsIxx6V8M+IdP8A7J17UNLE6Ti0uZIBKhyHCsQCPrivEzHDeycZLr+Z+pcF55LMadTD1FZx1S6KL0t8tj7B+DPi1fF/gW0v5XBvof8AR7wf9NVA+b/gQw3412lfIv7PnjWPwl4w+z6hOItK1ICKdmPyxOPuSH25IJ9DntX1tbzwzxLLDKkqMMqyMCD+Ir18FiPbUk3utz864nyd5Xj5QivclrH0fT5bElFFVtTvrPTNPn1DULmK1tbdDJLNK21UUdSTXXufOnmv7Uuvpovwh1G1U5u9WZLG3QfeYsctgf7ob8xWN8To08Dfssf2JM2y4OnQaft9ZZCN4/8AQz+FZHhj7V8avizF4tuLeWLwX4bkK6akq4+1zg534PuAx9AFHUmuL/a38ZnxJ4vs/BOjE3MWmS/vhFz5t2/yhB6lQcfViO1ezhaDdSnQ7Pml5eX9dzKUtGzs/wBiTS3h8Ka/q7rhbu9SBD6iNMn9ZP0r6ErlPhJ4VXwZ8PdJ0AhfPgh3XLD+KZjuc/mSPoBXV15+MrKtXnNbNlxVkkFFFFcxQUUUUAIyhlKsMg8EHvXx58cvAOr/AAs8bQeNPCZlt9KkufOt5Yxn7FMTzE3+wecZ4IJX6/YlVtV0+y1XTp9O1G1iurS4QxzQyruV1PUEV14PFyw072uno13RM48yPIfBXjDwX8c/Bz+HPEVtBFqoTM9mW2urgf66BuuP1HQ5HXGtbX4q/Bw+RYW8njnwfGf3cS5F3ap6ADJwPYMvstcj8U/2ftc8PX7eIPh5Lc3VtE3mraJIRdWx/wCmbdXA/wC+vrVfwJ+0b4o8PuNJ8a6Y+rLAdjy48m7jx/eBGGP1Cn3r01hlUi5YW04PeL3Xp/X3mfNb4tGeweGvj/8ADnVgIr3Up9Euxw8GoQMhU+m4ZX8yK7WTUPCfjPRbnTINY0/U7O8iMcq2t4rEqeo+U5FeZj4m/ArxvGP7fi0+OdhyNV0/a4/7aAEf+PUp+DfwW8UqLjw9cRQyNyJNJ1Tdj8CWA/KuCph6K0nGUPVXX6GkKkotSi9UetWeh6Va6DBoaWcT6dBCsKQSrvXYBgA56/jXEa38Evh9qU7Tppk+nyN1+xzsin/gJyB+ArmR8FvF+ignwj8WtetFH3IL0GaP/wBCx/47Rt/aO0A/K/hnxVCvqBFIw/8AIf8AWueWCo1dFOL9dPzVvxOrD5jisNJzpTlFvez39TotC+B3gHTLlZ5LG61BlOVW7n3IP+AgAH8c16VFFHDEkUMaxxoAqoowFA6ADsK8UPxk8b6IuPF3wk1q3VfvT2DGVP5Y/wDHq0tH/aI+G17IIb281DSJuhS9s2GD9U3ClHLqlNe5DTys/wAgxWY18ZJSxFRyfm3+ps3nwY+H13dzXVxpM7yzSNI7G8l5JOT/ABepqL/hSHw5z/yB5/8AwMl/+KrptC8c+DtcC/2V4n0i7ZuiJdJv/wC+Sc/pXQggjIIIPcVySwtNP3oK/odUM6zCKtGvO3+J/wCZ5x/wpD4c7dv9jT49Ptkv/wAVQPgf8OB00ab/AMDJf/iq9IopfVqP8q+4azrMVtXn/wCBP/M5/wAGeD9B8IWk9poFq9tFcSCSQNKz5YDGcsT2rn9T+DvgHUtSudRvNKmkubmVpZW+1yDLMcnjdxz2r0CiqdGm48rirGEMxxdOq60aslJ7u7u/Vnm//CkPhz/0Bpv/AAMl/wDiqP8AhSHw5xj+x58Ht9sl/wDiq9Ioqfq1H+VfcbvO8xe9ef8A4E/8zzf/AIUh8Oe2jTD/ALfJf/iq3YPh74Vh8HTeEo7GQaRPJ5skPnvktuDZ3Zz1A711dFONClHaK+4zq5rjaySqVpOzurybs1133POB8EfhyMY0aYY6f6ZL/wDFV1HjDwfoHizTbfTtctGuLe3kEkQWVkKsFK9Qc9DW/RRGjTimlFak1MzxlWcak6snKOzbd16djBXwjoS+D/8AhEktXXSPJ8nyRKwO0nJ+bOc575rlf+FIfDn/AKA0/wD4GS//ABVekUU5UacviimFHMsZQu6VWUbu7s2rvuzzf/hSHw56f2NN/wCBkv8A8VW1qfw48J6j4c0/w9d2Mz6dpxJtoxcyArnOcsDk9T1rrqKSoU1oooqpmuNqOMp1pNrVXk9H5HnH/Ckfhz/0Bpv/AAMl/wDiqT/hSHw5/wCgPOPpeS//ABVekUUvq1H+VfcaPO8xf/L+f/gT/wAzzf8A4Uh8Oc5OjTE+pvJf/iqls/gx8PrS8gu4NImWWCRZYybuQgMpBHG71Feh02SRI0LyOqKOrMcAULD0v5V9wnnOYNcvt52/xP8AzMHxp4O0DxhawW2v2r3MVu5kjVZmTBIwfukZrl/+FIfDnGP7Gmx/1+S//FVv678RfAmhg/2n4s0iFh1QXKu//fK5P6Vw2qftGeAIZTBpCaxrk/RUsrM4P/feD+ldCwEqz5vZ387fqY0c1xeGhyUq0orsm1+R6HJ4Q0KTwYPCD20h0gRCLyvObdtDbgN2d3X3rlv+FI/Dnp/Y8/8A4GS//FVzA+LHxO1zA8K/CHUEjb7s+pymJfrghR/49QdN/aL8QZ+1a34c8Lwt1S3jEsij64b/ANCrWWXRf8XlXq0/yuTRzTF0L+xqSV3d2bV33OnPwR+HGP8AkDzf+Bkv/wAVWjpVx8O/hvpL6bDremaXbGUymK4vwzbiADgMxPYcVww+BOrasQ/jH4o+JdWz96KFzEn0wSw/QVL/AMKu+BHhFTJrLaaZF6tqep7mP/ANwB/KilhMJB6O7/ux/V2/IMRmeNxMOStUlJdnJsteIv2g/BttL9h8M2+o+KdSc4jgsbdgrH/eYZ/IGsSPwR8Rfivew33xKuD4f8OI4ki0K0fEkvp5h7fU8+gXrV26+NHwc8GWrweGLaK5cDAi0qwEak+7sFH4815P4z+N/wAQPiBdnQPCWnz6ZDcfILfTw0t1Kvu4Hyj/AHQPrXqUMLVetKHL/eluvT/hvmee5Lqz0r41/FrRPh9oP/CE+AxbLqcUXkZtwDFpy45+snt2PJ9Dzn7Kvwsubi/j+IXiWF9oJk0yKbJaVz1uGz267c9Sd3pm98F/2d/ss8Ou/EBY5plIeLS1bcgPXMzDhj/sjj1J6V9IxosaBEUKqjAAGABWVfE0sPTdDDu7fxS7+SHGLk7yFoooryTUKKKKACiiigAooooAK5vxj4E8I+L49viHQrO9cDCzFdsq/R1ww/OukoqoycXeLswPAvEH7L/hW6dn0bXdV00nokgW4Qfnhv1rhNZ/Zh8ZWTGbRdd0q+KnK7t9vJ/Jh+tfXFFd9PNsXDTmv66mbpRfQ+NP+Ec/aH8Hf8eh8SGJP+fW7F3H/wB8Zb+VS2f7QHxV8OyiDXrS2uSvBTULBoH/ADXb/Kvsaobu1truIw3dvDcRnqkqBlP4Gtf7ThP+NRi/TQXs2tmfN+hftU2zBV1vwjMnrJZXQf8A8dcD+ddVH8Zvgt4pQR67BFGWHK6ppe8f99AMP1rttc+E3w41ks174Q0sO3V7eLyG/OPFcJrn7MvgW7DNpl/rGmOegWZZkH4OM/rQp5dN3tKD8tQtNeZKPh98AfGS79JbRxK54Onaj5bj/gG7A/75pp+AtzpbGTwd8SfE+jd1jeXzY/yUrx+dcDrn7LGuREvovijT7sD7q3Vu0Lfmu4Vgn4bfHrwjltJk1UxL0/s3VN6/98Fgf/Ha6YxjLSlib+Uv+D/kT6xPW/7D/aH0DH9n+K9B8SQr0jvIRG5/HaP/AEKl/wCFmfFvQyR4m+Ek91Go+abSpy4+uBv/AJ15Knxg+NnhJxFrsNy6rxt1TSyuf+BAKT+ddLon7VN6Nq6z4Stph/E9ndlP/HWB/nRLA12r+zjNd1p+TQc672O9sf2jfA4kEGu2Ou6DPnDJd2RIH/fJJ/Su20H4ofD7XNo07xfpLs3RJZxE/wD3y+DXn1l+0J8LtehFvr1heWobhkvbFZ4//Hd38qlGj/s6eMsi3/4RlZZOghn+xyZ/3QVP6VxVMNCPx05R/FfkvzLUm9me0wzRTxiWGVJUPRkYEH8RT68Rf9nzQIcXXg/xj4j0MnlWtrvzI/wxgn86QeCfjpoOTofxLstZiXpFqlv8zD6kMf1FYewpS+Govmmv8x8z6o9vorxH/hNvjpoOBrnw1stZiXrLpdx8x/AFj/47S2/7RWi2koh8VeEfEnh+Xo3nW29Qfx2n9KPqVZ6xtL0af/BHzrqe20V5bL+0B8K0shcjxE7k/wDLJbObf+W3H61iSftB2uoyGLwj4E8T6854Vlt9iH8RuP6VKwWIf2GvXT8w549z22ivEv8AhKfj9r4/4lHgPSfD8LdJNRuNzj8NwP8A47TT8PfjTrpz4i+KqabE33odKtyuB6ZAT+tP6qo/HOK+d/yuHN2R7Td3VtaRGa7uIbeMdXlcKo/E1xuvfFz4b6IWW+8X6YXXqlvIZ2/KMGuKT9n3wbGDeeLfEeu6y45aS9vvLT/H/wAepxj/AGc/BrYb/hFzNH6n7bJn/wAfOauFGg9E5Sfkv+H/ACE3Ifd/tFeF55DB4Z0DxF4hm6KLa02qT9Tlv/Hah/4WB8bNcJXw/wDCuLTI2+7LqlxggeuCUP6Gq2pftIfDvR4jb6DpOpXqr90QWy28X/jxB/8AHa4zW/2p9ZkyujeFrC1B+613cNKfyUL/ADrtp4GrL4KH/gT/AOGIc11Z3a+Ffj9r4zrHj3StAhbrFp0G51H12g/+PUD9n3T75/tHi/x34m1wjlxLc+Wn/j24j868iPxL+PHjFtmjLqgiboNM0zYo/wCBlSf/AB6nR/CH44eK2D63LdojHk6pqpb/AMdBY/pW3sKlP46sIelr/wCf4iun0bPXj4U/Z48FgG+Ph7zk6i8vPtL5/wBwsf5VHc/Hj4SeG4mg0CzmuAvAXTtOEKH8W2Vxeh/srX7YbWvFltD6pZ2pf/x5iP5V3eh/s1/D2xCtfvququOvnXPlqfwjC/zrGbwV71Ksp/15jXP0Vjitb/aqlwV0Xwgiekl7eZ/8dUf+zVyk3xs+MviqQw6DA0QfgLpemGQj/gTBzX03ofwz+H+iFTp3hHSI3Xo724lf/vp8murhiihQRwxrGg6KoAA/Cs/ruEp/w6N/V3HySe7Pjb/hA/2gPGB/4mba4Im6/wBoaj5KD/gG7/2WtzRP2W/Ec5EmteJNNs88sLeJ52/M7RX1hRSecYhK1NKPoh+yj1PDPDf7MvgiwdZNXv8AVNYYHlGcQxn8E+b/AMer1vwx4Y8PeGbT7L4f0az02I/eEEQUt/vN1b8Sa2KK4a2KrVv4kmylFLYKKKKwKCiiigAooooAB0ooHSigAooooAKKKKACiiigAooooAKKKKACiiigBHRXUq6hlPUEZBrmNc+HngbW8nU/Cej3DN1f7Kqv/wB9KAf1rqKKqMpRd4uwrXPHdc/Zw+HGoFms4dS0pz0+zXRZR+EgauD1z9laXDNovi9HHaO9tMf+PIf/AGWvp6iuynmWKp7Tfz1/Ml04vofHE3wT+MvhZzJoNw0qqchtL1QxH/vlilRv48+P3g4gaoNb8pev9oacJkP/AAPb/wCzV9l0Yro/tWU/4tOMvkT7K2zPk/Qv2pPEduwj1vw3pt7jhmt5Xgb8juH8q7fSv2l/Auox+Rrei6rYhuGDRJcR/oc/+O169rfhHwtrYYav4d0q+LdWmtEZvzIzXC63+z78MdSDGLSLjTXb+KzunXH/AAFiV/Sj22X1PipuPo7/AJhyzXUyf+Fi/s/Wv/E4hTRPtTf889GPnZ+nl8fWszV/2nvCNmDFovh/Vb0LwpfZbp/Mn9KIf2XPCi3peXxHrUlr2iAiVv8Avrb/AErr9D+Avww0vax0BtQcfxXtw8mf+A5C/pTby6OrcpBap6HjOt/tP+Lb1zDomg6XYk/dMhe4k/TaP0rIHif9oXxl/wAeX/CReS/ANpZi1j/772r/ADr630bw34f0ZAmkaHptgB0+z2qIfzArVpf2hQh/Cor56hySe7Pjm2+Anxb8SSibX7uCDdyW1HUWncfgu7+dddof7K0YCtrXi9z/AHo7K0C/+POT/Kvpiionm+KatFqK8kNUonkeh/s7/DPTtrXOn3uqOO93dtg/8BTaK7vQ/BHg/RAv9k+GNItCOjx2ib/++sZ/WuhoriqYmtU+OTfzLUUthAABgDAHaloorEYUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAAooooAKKKKACiiigAooooAKKKKACiiigAoxRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAGiiigAooooAKKKKACiiigD//Z" alt="Selmex"><div class="co">SELMEX INDUSTRIES PVT. LTD.</div></div>
+              <div class="addr"><div><b>Delhi Office</b>T-2312, Faiz Road, Karol Bagh,<br>New Delhi-110005</div><div><b>Works, Bahadurgarh</b>GR-100, Ganpati Dham,<br>Industrial Area, Bahadurgarh,<br>Haryana-124507</div></div></div>
+            <div class="cn"><div><b>Email</b> selmexent@gmail.com &nbsp;|&nbsp; nitish@foamtapes.in</div><div><b>Phone</b> 93159866800 &nbsp;|&nbsp; 8447885443 &nbsp;|&nbsp; 011-41600641</div></div>
+            <div class="band"></div>
+            <div class="bd" id="rptBody"></div>
+            <div class="ft"><span>Expanded Polyethylene, Sheet, Air Bubble Film Rolls, Silicone Sealant, Self Adhesive Tapes, Stretch Film &amp; All Packaging Materials</span><span>CIN : U13946DL2023PTC411593</span></div>
+          </div>
+        </div></div></div>
+      </div>
+
+    </div>
+  </div>
+
 </div>
 
 <script>
@@ -983,21 +1153,22 @@ const tabTape = document.getElementById('tabTape');
 const tabProduct = document.getElementById('tabProduct');
 const panelTape = document.getElementById('panelTape');
 const panelProduct = document.getElementById('panelProduct');
+const tabReport = document.getElementById('tabReport');
+const panelReport = document.getElementById('panelReport');
 
-function showTape(){
-  tabTape.classList.add('active');
-  tabProduct.classList.remove('active');
-  panelTape.classList.add('active');
-  panelProduct.classList.remove('active');
+function activate(tab, panel){
+  [tabTape, tabProduct, tabReport].forEach(t => t.classList.toggle('active', t === tab));
+  [panelTape, panelProduct, panelReport].forEach(p => p.classList.toggle('active', p === panel));
 }
-function showProduct(){
-  tabProduct.classList.add('active');
-  tabTape.classList.remove('active');
-  panelProduct.classList.add('active');
-  panelTape.classList.remove('active');
+function showTape(){ activate(tabTape, panelTape); }
+function showProduct(){ activate(tabProduct, panelProduct); }
+function showReport(){
+  activate(tabReport, panelReport);
+  if (window.__rptRender) window.__rptRender();
 }
 tabTape.addEventListener('click', showTape);
 tabProduct.addEventListener('click', showProduct);
+tabReport.addEventListener('click', showReport);
 
 /* =============== BOPP TAPE CALCULATOR LOGIC =============== */
 (function(){
@@ -1866,12 +2037,162 @@ tabProduct.addEventListener('click', showProduct);
 
 /* =============== Shared reset button (resets whichever tab is active) =============== */
 document.getElementById('resetBtn').addEventListener('click', () => {
+  if (panelReport.classList.contains('active')) { window.__rptReset(); return; }
   if (panelTape.classList.contains('active')) {
     window.__tapeCalc.defaults();
   } else {
     window.__productCalc.defaults();
   }
 });
+</script>
+
+<script>
+/* =============== Product Test Report =============== */
+(function(){
+  const $ = id => document.getElementById(id);
+  const SP=[["Nitish Gupta","918447885443"],["Shivanand","917056767604"],["Hanumant Singh","918287856827"],["Manjeet Singh","917291028209"],["Preeti","918920565899"]];
+const tbl=(rows,head)=>"<table>"+(head?"<tr>"+head.map(h=>"<th>"+h+"</th>").join("")+"</tr>":"")+rows.map(r=>"<tr>"+r.map(c=>"<td>"+c+"</td>").join("")+"</tr>").join("")+"</table>";
+const li=a=>"<ul>"+a.map(x=>"<li>"+x+"</li>").join("")+"</ul>";
+const P={
+tape:{name:"SIPL Green Liner Tissue Double-Sided Tape",code:"SIPL-TT100G",
+html:()=>"<p>Solvent acrylic double-sided tissue tape on tissue carrier with green siliconized paper liner. Suited to bonding plastics, foams, metal, paper and nameplates, with easy die-cutting.</p><h3>Technical specifications</h3>"+tbl([["Total thickness","µm","100 ± 5"],["Adhesive type","-","Solvent acrylic"],["Carrier","-","Tissue paper"],["Release liner","-","Green siliconized paper"],["Tape colour","-","Translucent"],["Initial tack (ball tack)","mm","≤ 150"],["Peel adhesion (180°)","N/25 mm","≥ 9"],["Holding power","min (24×24 mm)","≥ 90"],["Temperature resistance","-","Normal industrial use"],["Release force","-","Good"],["Width availability","mm","1020, 1240 (jumbo roll)"]],["Property","Unit","Specification"])+"<h3>Typical applications</h3>"+li(["Foam lamination","Nameplate mounting","Paper and cardboard bonding","General industrial joining","Die-cut parts manufacturing","Plastic and metal component assembly","Signage and display mounting"])+"<h3>Storage</h3>"+li(["Cool, dry place, 15°C to 30°C, 40% to 70% RH","Keep away from direct sunlight and moisture","Shelf life: 12 months from date of manufacture"])},
+film:{name:"Stretch Film",code:"LLDPE cast stretch film",
+html:()=>"<p>Multi-layer, transparent LLDPE stretch film made by cast extrusion, for packing and protecting palletised loads and large items. 30% of net weight is recycled content, verified by mass balance per ISCC Plus.</p><h3>Dimensions</h3>"+tbl([["Width (mm, ±1%)",500,500,500,500],["Roll length (m)",1825,1550,1350,1225],["Roll weight (kg, ±5%)",16,16,16,16],["Roll diameter (cm, ±5%)","22.7","22.7","22.7","22.7"]],["Thickness (µm)",17,20,23,25])+"<h3>Mechanical properties</h3>"+tbl([["Standard elongation: guaranteed stretch %",150,150,150,150],["Standard elongation: ultimate stretch %",200,250,270,290],["Standard elongation: puncture force",22,28,32,34],["High elongation: guaranteed stretch %",250,250,250,250],["High elongation: ultimate stretch %",280,300,320,350],["High elongation: puncture force",28,32,40,45],["Cling, machine (g)","&lt;150","&lt;150","&lt;150","&lt;150"],["Unwind force, machine (N)","&lt;75","&lt;75","&lt;75","&lt;80"]],["Thickness (µm)",17,20,"23","25+"])+"<p class='note'>Thickness tolerance ±10% on spot, ±5% on average. Mechanical tolerance −5%. Tested per ASTM D5458 / D5748. Other widths (250 to 1500 mm), coloured and custom film available on request.</p><h3>Storage</h3>"+li(["Dry, well-ventilated room away from direct sunlight","Storage and use temperature -50°C to +40°C, max 70% RH","Properties kept up to 6 months below 30°C"])}
+};
+const mk=(name,code,intro,head,rows,sec,note)=>({name,code,html:()=>(intro?'<p>'+intro+'</p>':'')+'<h3>Technical specifications</h3>'+tbl(rows,head)+sec.map(x=>'<h3>'+x[0]+'</h3>'+(Array.isArray(x[1])?li(x[1]):'<p>'+x[1]+'</p>')).join('')+(note?'<p class=note>'+note+'</p>':'')});
+const TC='Testing condition: temperature 23 ± 2 °C, humidity 50 ± 5% RH.';
+Object.assign(P,{
+kraft:mk('Kraft Paper Tape','Kraft paper, 0.120 mm',TC+' Testing material: kraft paper tape.',['Sr.','Property','Unit','Required value'],[[1,'Backing material','80 gsm','Kraft paper'],[2,'Color','Visual','Brown'],[3,'Total thickness','mm','0.120 ± 10%'],[4,'Adhesion to steel','gms/25 mm','2400 min.'],[5,'Tensile strength','kgf/25 mm','13 min.'],[6,'Elongation','%','8 min.']],[]),
+pvcfloor:mk('PVC Floor Marking Tape (Yellow)','Soft PVC, 150 µm',TC+' Testing material: PVC floor marking tape.',['Sr.','Property','Unit','Required value'],[[1,'Backing material','-','Soft PVC'],[2,'Color','Visual','Yellow'],[3,'Total thickness','µm','150 ± 2%'],[4,'Adhesion to steel','N/cm','2'],[5,'Tensile strength','N/cm','32'],[6,'Elongation','%','215'],[7,'Type of adhesive','-','Natural rubber']],[]),
+mask:mk('Masking Tape','RA703','Economical grade, general purpose paper-backed masking tape. The paper backing can be torn easily by hand with a quick tearing action.',['Property','Test method','Value'],[['Total thickness, mic','PSTC-33','130 ± 10'],['Tensile strength, N/25 mm','PSTC-31','> 60'],['Elongation, %/100 mm','PSTC-31','< 20'],['Adhesion to steel, N/25 mm','PSTC-101','> 5.0'],['Ball tack, no.','PSTC-6','> #8'],['Holding power, hours','-','> 1.0'],['Temperature resistance, °C','-','60'],['Adhesive type','-','Solvent based natural rubber']],[['Laboratory test method','PSTC method'],['Applications','Backing can be torn easily by hand with a quick tearing action.']]),
+pvcfine:mk('PVC Fine Line Tape (Yellow)','6174','PVC film tape coated with rubber-type pressure-sensitive adhesive. Used for paint masking and for colour fine-line separation after the painting job.',['Property','Test method','Specification'],[['Substrate','-','PVC film'],['Adhesive','-','Natural rubber'],['Total thickness (µm)','GB/T 7125-2014','135 ± 15'],['Initial tack (ball tack)','GB/T 4852-2002','≥ 10#'],['180° peel adhesion (N/25 mm)','GB/T 2792-2014','≥ 5'],['Holding power (h)','GB/T 4851-2014','≥ 24'],['Tensile strength (N/cm)','GB/T 30776-2014','≥ 20'],['Elongation at break','GB/T 30776-2014','≥ 100%'],['Temperature resistance (steel board)','-','150 °C × 1 h']],[['Features',['High temperature resistance','No deformation, no glue residue','Good adhesion to various surfaces','Hand tearable','Resists lifting around curves']],['Usage guidelines',['Surface should be clean, dry and free of grease, oil, moisture, dirt and other contaminants','Apply with sufficient pressure','Not for outdoor use: may leave adhesive residue when removed']],['Size','Colour: yellow. Jumbo roll 990 mm × 500 m. Finish roll size as per customer requirement.'],['Storage',['Shelf life 12 months from date of production','Store in a cool place, 15 to 35 °C, humidity 40% to 75%','Keep jumbo rolls upright, away from sunlight and heat sources']]],'Data are typical properties based on GB standard tests.'),
+sealant:mk('Glass Seal','Glass seal','',['Property','Value'],[['Appearance','Smooth paste, free of bubbles and particles'],['Color','White, black, grey or any common color'],['Sag placed vertically','No sag'],['Tack-free time','≤ 40 min'],['Young modulus','0.20 MPa'],['Low-temperature flexibility','-30 °C'],['Tensile strength','≥ 0.20 MPa'],['Maximum elongation ratio','≥ 150%'],['Shrinkage, volume','< 30%'],['Extrude speed','> 100 ml/min'],['Elastic recovery ratio','> 30 ml/min'],['Density','1.55 ± 0.1 g/cm³'],['Hardness Shore A','> 30'],['Shelf life','12 months']],[]),
+nitrile:mk('Nitrile Foam Tape (6 mm × 15 mm × 5 m)','6 × 15 mm × 5 m','Date: 21-3-25. Temperature 200 to 250 °C (short time), humidity 50 ± 5%.',['Test project','Test result','Test method'],[['Thickness of backing','6 mm ± 0.5 mm','PSTC-33'],['Initial tack','≤ 5 cm','PSTC-6'],['Peeling strength @ 180°','≥ 18 (N/inch)','PSTC-1'],['Holding power','> 2','PSTC-7'],['Grams of release paper','160 g ± 2 g/m²','N/A'],['Type of glue','Solvent adhesive','N/A'],['Name of backing scrim','Al foil','N/A'],['Width','48 mm ± 0.02 mm','N/A'],['Total thickness','3 mm + 160 micron','PSTC-33'],['Mesh','#50','-']],[]),
+hotmelt:mk('D/s Tissue Tape (Hotmelt)','Double-sided tissue, hotmelt','Ex-factory test report. Adhesive: hotmelt. Date of production: Oct 2024. Test conditions: 23 ± 2 °C, 50 ± 5% RH.',['Project','Unit','Test basis','Test method','Test value','Result'],[['Total thickness','mm','GB/T 7125-2014','Thickness gauge','0.06 ± 0.01','0.055 PASS'],['Initial tack','#','GB/T 4852-2002','Rolling ball, angle 30°','≥ 10','11 PASS'],['180° peel adhesion','N/IN','GB/T 2792-2014','300 mm/min, 25.4 mm width','≥ 17','17.8 PASS'],['Tensile strength','N/IN','GB/T 30776-2014','300 mm/min, 25.4 mm width','≥ 120','120 PASS']],[]),
+pet:mk('Blue Holding Tape','PET 80 µm','Single-sided polyester tape: 50 µm polyester film with acrylic adhesive. For temporary fixing or holding, with excellent adhesion, holding power, heat resistance and residue-free removability.',['Property','Value'],[['Total thickness (µm)','80'],['Backing material','Polyester film'],['Adhesive type','Acrylic adhesive'],['Adhesion to steel (N/25 mm)','3.5'],['Tensile strength (N/25 mm)','200'],['Elongation (%)','80'],['Volume resistivity','10¹² Ω·cm'],['Dielectric breakdown voltage','8 kV'],['Electrolytic corrosion','10¹¹ Ω·m'],['Flammability test','Non-flammable'],['Temperature resistance, short','150 °C, 15 minutes'],['Temperature resistance, long','80 °C, 90 days']],[['Applications',['Adhesion on plastic and metal surfaces','Temporary holding in electrical, electronic and automotive industries','Protective masking during fabrication, assembly, shipping and storage','Easy to remove without leaving adhesive residue']],['Options','Lamination as per your specification (jumbo / rolls). Colour: light blue. Sizes as per customer requirement.']])
+});
+const W={
+tape:[['Solvent acrylic adhesive: peel adhesion ≥ 9 N/25 mm, holding power ≥ 90 min','Tissue carrier die-cuts easily','Jumbo rolls in 1020 and 1240 mm widths'],['Foam lamination','Nameplate mounting','Paper, cardboard, plastic and metal bonding','Die-cut parts and signage mounting']],
+film:[['Cast multi-layer LLDPE film with 30% recycled content','Standard and high elongation grades (up to 250% guaranteed stretch)','Good puncture strength, up to 45 (HE, 25 µm)'],['Pallet wrapping and load bundling','Protecting large individual items','Machine and jumbo (hand) rolls']],
+kraft:[['Strong adhesion to steel: 2400 gms/25 mm minimum','Tensile strength 13 kgf/25 mm minimum','Kraft paper backing, 0.120 mm thick'],['Carton sealing and general packaging','Bundling and labelling','Light-duty fixing and masking']],
+pvcfloor:[['Soft PVC backing, 150 µm thick, with 215% elongation','Tensile strength 32 N/cm','Bright yellow for high visibility; natural rubber adhesive'],['Floor marking in factories and warehouses','Aisle, walkway and safety zone lines','Marking hazard and equipment areas']],
+mask:[['Economical general purpose masking tape','Paper backing tears easily by hand','Adhesion > 5.0 N/25 mm and ball tack > #8'],['General masking','Paint masking and surface protection','Temporary holding and light bundling']],
+pvcfine:[['Heat resistant: 150 °C for 1 hour','No deformation and no glue residue','Hand tearable, resists lifting around curves','Holding power ≥ 24 hours'],['Paint masking','Colour fine-line separation after painting','Indoor use only (may leave residue outdoors)']],
+sealant:[['Smooth paste, no sag when applied vertically','Tack-free in 40 min or less','Flexible down to -30 °C, elongation ≥ 150%','12 month shelf life'],['Sealing joints and gaps','Colours: white, black, grey or any common colour']],
+nitrile:[['Nitrile foam tape with Al foil scrim backing','Peel strength ≥ 18 N/inch','Tested for short-time exposure at 200 to 250 °C'],['Sealing and insulating joints','Heat-exposed applications (short time)']],
+hotmelt:[['Passed all ex-factory tests','Peel 17.8 N/IN against ≥ 17 required','Initial tack 11 against ≥ 10 required','Thin 0.055 mm hotmelt tissue tape'],['Bonding paper, foam and plastic','Die-cut parts and nameplates','General industrial joining']],
+pet:[['Residue-free removal','Heat resistant: 150 °C for 15 min, 80 °C for 90 days','Non-flammable, 8 kV dielectric breakdown','Tensile strength 200 N/25 mm'],['Temporary holding in electrical, electronic and automotive industries','Protective masking during fabrication, assembly, shipping and storage','Temporary mounting of parts for automotive and home appliances']]};
+Object.assign(P,{
+drywall:mk('Drywall Tape','Reinforced paper / fiberglass mesh, 50 mm','Heavy-grade self-adhesive tape for sealing drywall joints and reinforcing gypsum board seams.',['Property','Typical value','Test standard'],[['Base material','Reinforced paper / fiberglass mesh','ASTM C474'],['Width','50 mm (2 inch)','Internal'],['Roll length','90 m to 150 m','Internal'],['Thickness','0.25 to 0.35 mm','ASTM D374'],['Adhesive type','Modified acrylic / synthetic resin','Internal'],['Adhesive coating weight','35 to 45 g/m² (heavy grade)','Internal'],['Peel adhesion','≥ 18 N/25 mm','ASTM D3330'],['Shear strength','≥ 150 N/25 mm','ASTM D3654'],['Tensile strength','≥ 600 N/50 mm','ASTM D882'],['Temperature resistance','-10 °C to +80 °C','Internal'],['Moisture resistance','Excellent','ASTM D570'],['Fire rating','Class B (self-extinguishing)','ASTM E84']],[['Practical notes',['Surface prep: drywall surface should be clean, dry and dust-free','Application temperature: +10 °C to +40 °C recommended','Initial tack is immediate; full bond strength develops in 24 to 48 hours','Storage: cool, dry place at +5 °C to +30 °C']]]),
+stretch51:mk('LDPE','51 µ stretch PE','Technical data sheet for 51 µ polyethylene stretch film.',['Property','Unit','Standard','51 µ stretch PE'],[['Thickness','µ','ASP TP001','51'],['Grammage','gms/mtr²','ASP TP002','46'],['Yield','mtr²/kg','ASP TP003','21'],['Film density','gm/cc','ASTM D1505','0.92'],['Tensile strength MD','kg/cm²','ASTM D882','490'],['Tensile strength TD','kg/cm²','ASTM D882','230'],['Elongation MD','%','ASTM D882','650'],['Elongation TD','%','ASTM D882','830'],['Pre-stretch','%','ASP TP 004','150'],['Dart impact F50','gm','ASTM D1709','60'],['Haze','%','ASTM D1003','3.1'],['Gloss 45°','-','ASTM D1003','76']],[]),
+kapton:mk('Kapton Tape','Polyimide, silicone adhesive','Polyimide film tape with pressure-sensitive silicone adhesive. High temperature resistance (260 °C), electrical insulation, radiation and solvent resistance, and no residue after removal.',['Item','Value'],[['Backing','Polyimide film 0.025 mm'],['Adhesive','Silicone'],['Color','Amber'],['Total thickness','<b>0.055 mm</b>'],['Length','33 m'],['Tensile strength (N/25 mm)','≥ 140'],['Elongation (%)','≥ 40'],['Breakdown strength (N/25 mm)','≥ 150'],['Voltage resistance (kV)','≥ 5'],['Adhesion (N/25 mm)','≥ 4.5'],['Temperature resistance','260 °C']],[],'Data are average laboratory test values, for reference only.'),
+evafoam:mk('EVA Foam Tape, 4 mm (Black)','Black EVA foam, custom width','Test report for adhesive tape. Temperature 23 ± 2 °C, humidity 50 ± 5%. Date: 12-03-2026.',['Test project','Test result','Test method'],[['Thickness of backing and glue','4 mm ± 0.5 mm','PSTC-33'],['Initial tack','≤ 5 cm','PSTC-6'],['Peeling strength @ 90°','≥ 18 (N/inch)','PSTC-1'],['Holding power','> 2 (N/inch)','PSTC-7'],['Grams of release paper','90 g ± 2 g/m²','Not applicable'],['Type of glue','Hot melt','-'],['Name of backing','Black EVA foam','-'],['Thickness of backing','4 mm ± 0.5 mm','-'],['Quantity of adhesive','55 g/sqm ± 5','-'],['Temperature resistance','50 to 60 °C','-'],['Width','Custom (as per requirement)','-'],['Brand','Selmex','-']],[],'Parameters are as per the tested sample, for reference only.')
+});
+P.eva3=mk('EVA Foam Tape, 3 mm (Black)','Black EVA foam, custom width','Test report for adhesive tape. Temperature 23 ± 2 °C, humidity 50 ± 5%. Date: 12-03-2026.',['Test project','Test result','Test method'],[['Thickness of backing and glue','3 mm ± 0.5 mm','PSTC-33'],['Initial tack','≤ 5 cm','PSTC-6'],['Peeling strength @ 90°','≥ 18 (N/inch)','PSTC-1'],['Holding power','> 2 (N/inch)','PSTC-7'],['Grams of release paper','90 g ± 2 g/m²','Not applicable'],['Type of glue','Hot melt','-'],['Name of backing','Black EVA foam','-'],['Thickness of backing','3 mm ± 0.5 mm','-'],['Quantity of adhesive','55 g/sqm ± 5','-'],['Temperature resistance','50 to 60 °C','-'],['Width','Custom (as per requirement)','-'],['Brand','Selmex','-']],[],'Parameters are as per the tested sample, for reference only.');
+Object.assign(W,{
+eva3:[['Black EVA foam, 3 mm ± 0.5 mm thick','Peel strength ≥ 18 N/inch with hot melt adhesive','Custom widths available, with release paper'],['Gasketing and sealing','Cushioning and gap filling','Use within 50 to 60 °C']],
+drywall:[['Extra-heavy glue gives strong initial tack','Prevents joint cracks and lifting','Quick installation, no extra adhesive needed','Durable bond even in humid or warm conditions'],['Sealing drywall joints and preventing cracks','Reinforcing gypsum board seams','High-humidity environments','Fast installation without additional adhesive']],
+stretch51:[['High pre-stretch: 150%','Elongation 650% (MD) and 830% (TD)','Dart impact 60 gm, low haze 3.1%'],['Pallet wrapping and load bundling','Protecting and packing goods for transport']],
+kapton:[['Handles temperatures up to 260 °C','Electrical insulation, voltage resistance ≥ 5 kV','Solvent and radiation resistant','No residue after removal'],['PCB gold finger masking during wave soldering','Coil insulation binding of transformers','Fixing Li batteries in mobile phones','Fixing heaters and high-temperature masking of electrical parts']],
+evafoam:[['Black EVA foam, 4 mm ± 0.5 mm thick','Peel strength ≥ 18 N/inch with hot melt adhesive','Custom widths available, with release paper'],['Gasketing and sealing','Cushioning and gap filling','Use within 50 to 60 °C']]
+});
+
+  const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  let NOX = false;
+  const store = {
+    get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+    set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  };
+
+  $('rptProd').innerHTML = Object.entries(P).map(([k,v]) => `<option value="${k}">${v.name}</option>`).join('');
+  $('rptSp').innerHTML = SP.map((s,i) => `<option value="${i}">${s[0]}</option>`).join('');
+  const savedSp = store.get('selmex_rpt_sp');
+  if (savedSp !== null && SP[savedSp]) $('rptSp').value = savedSp;
+
+  const extra = () => {
+    const w = W[$('rptProd').value];
+    return (w && !NOX) ? '<div class=two><div><h3>Why choose this product</h3>'+li(w[0])+'</div><div><h3>Usage</h3>'+li(w[1])+'</div></div>' : '';
+  };
+  function paint(){
+    const p = P[$('rptProd').value], s = SP[$('rptSp').value], party = $('rptParty').value.trim();
+    const d = new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+    $('rptAv').textContent = s[0][0]; $('rptRn').textContent = s[0]; $('rptRp').textContent = '+'+s[1]; $('rptCode').textContent = p.code;
+    $('rptBody').innerHTML = "<h2>Product Test Report</h2><div class='meta'><div><b>Party</b><strong style='font-size:14px;font-weight:600'>"+(party?esc(party):"-")+"</strong></div><div><b>Date:</b> "+d+"</div><div><b>Product:</b> "+p.name+"</div><div><b>Code:</b> "+p.code+"</div><div><b>Sales person:</b> "+s[0]+"</div><div><b>Contact:</b> +"+s[1]+"</div></div>"+p.html()+extra()+"<div class='cta'><b>Questions about this report?</b><br>Please contact our sales person for any query. We are happy to help you choose the right product. Call or WhatsApp <b>"+s[0]+"</b> on <b>+"+s[1]+"</b>.</div><p class='disc'>Values are typical test values. Users should evaluate suitability for their application before commercial use.</p>";
+  }
+  function draw(){
+    const sh = $('rptSheet'), bd = $('rptBody');
+    NOX = false; paint(); bd.style.zoom = 1;
+    if (sh.offsetHeight > 1123){ NOX = true; paint(); }
+    let z = 1;
+    while (sh.offsetHeight > 1123 && z > 0.45){ z -= 0.02; bd.style.zoom = z; }
+  }
+  function fit(){
+    const f = $('rptFit'), s = $('rptScaler');
+    const k = Math.min(1, f.clientWidth / 794);
+    s.style.transform = 'scale(' + k + ')';
+    f.style.height = (s.offsetHeight * k) + 'px';
+  }
+  function render(){
+    if (!$('panelReport').classList.contains('active')) return;
+    draw(); fit();
+  }
+  window.__rptRender = render;
+  window.__rptReset = () => {
+    $('rptParty').value = ''; $('rptProd').selectedIndex = 0; $('rptSp').selectedIndex = 0;
+    store.set('selmex_rpt_sp','0'); say(''); render();
+  };
+
+  $('rptParty').addEventListener('input', render);
+  $('rptProd').addEventListener('change', render);
+  $('rptSp').addEventListener('change', () => { store.set('selmex_rpt_sp', $('rptSp').value); render(); });
+  window.addEventListener('resize', () => { if ($('panelReport').classList.contains('active')) fit(); });
+  window.addEventListener('orientationchange', () => setTimeout(render, 250));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
+
+  const say = t => { $('rptMsg').textContent = t; };
+  function fname(){
+    const p = $('rptParty').value.trim().replace(/[^\w]+/g,'_') || 'Report';
+    return 'Selmex_' + P[$('rptProd').value].code.replace(/[^\w]+/g,'_') + '_' + p + '.pdf';
+  }
+  async function makePdf(){
+    if (!window.html2canvas || !window.jspdf) throw new Error('libs');
+    const sc = $('rptScaler'), old = sc.style.transform, sh = $('rptSheet'), wp = $('rptFit'), bd = $('rptBody');
+    sc.style.transform = 'none'; wp.style.overflow = 'visible';
+    const bz = bd.style.zoom; bd.style.zoom = '';
+    const hs = Math.max(sh.offsetHeight, 1123);
+    sh.style.width = Math.max(794, Math.round(hs*210/297)) + 'px'; sh.style.minHeight = hs + 'px';
+    let cv;
+    try { cv = await html2canvas(sh, {scale:2, backgroundColor:'#ffffff', useCORS:true}); }
+    finally { sc.style.transform = old; sh.style.width = ''; sh.style.minHeight = ''; wp.style.overflow = ''; bd.style.zoom = bz; fit(); }
+    const {jsPDF} = window.jspdf, pdf = new jsPDF('p','mm','a4'), PW = 210, PH = 297;
+    const rt = cv.height / cv.width; let iw = PW, ih = PW * rt;
+    if (ih > PH){ ih = PH; iw = PH / rt; }
+    pdf.addImage(cv.toDataURL('image/jpeg', .92), 'JPEG', (PW-iw)/2, 0, iw, ih);
+    return pdf.output('blob');
+  }
+  function save(b){
+    const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = fname();
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
+  async function run(btn, fn){
+    btn.disabled = true; btn.classList.add('busy'); say('Preparing PDF…');
+    try { await fn(); } catch(e){ say('Could not create the PDF. Check your internet and try again.'); }
+    btn.disabled = false; btn.classList.remove('busy');
+  }
+  $('rptDl').onclick = () => run($('rptDl'), async () => { save(await makePdf()); say('PDF downloaded.'); });
+  $('rptWa').onclick = () => run($('rptWa'), async () => {
+    const s = SP[$('rptSp').value], p = P[$('rptProd').value], party = $('rptParty').value.trim();
+    const text = 'Selmex Industries: product test report\nParty: ' + (party||'-') + '\nProduct: ' + p.name + '\nSales person: ' + s[0] + ' (+' + s[1] + ')';
+    const blob = await makePdf(), file = new File([blob], fname(), {type:'application/pdf'});
+    if (navigator.canShare && navigator.canShare({files:[file]})){
+      try { await navigator.share({files:[file], text}); say('Choose WhatsApp in the share sheet.'); return; }
+      catch(e){ if (e.name === 'AbortError'){ say(''); return; } }
+    }
+    save(blob); window.open('https://wa.me/' + s[1] + '?text=' + encodeURIComponent(text), '_blank');
+    say('PDF downloaded. In the WhatsApp chat, tap the attach icon and pick the PDF.');
+  });
+})();
 </script>
 </body>
 </html>
