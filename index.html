@@ -970,6 +970,78 @@
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important; }
   }
+
+  /* ======================================================================
+     SMOOTH LAYER: all animations kept, but only on GPU-friendly properties
+     (transform + opacity). No blur-behind, no animated filters/left/shadows,
+     so scrolling and tab switching stay at full frame rate.
+     ====================================================================== */
+  /* ambient glow: viewport-sized, moves with transform only */
+  body::before{
+    display:block; inset:0; will-change:transform;
+    animation:ambient 28s ease-in-out infinite alternate;
+  }
+  @keyframes ambient{ from{ transform:translate3d(0,0,0); } to{ transform:translate3d(0,-26px,0); } }
+
+  /* logo float: transform only */
+  .logo-badge img{ animation:floaty 6s ease-in-out infinite; will-change:transform; }
+  .rpt-title-ic{ animation:floaty 5s ease-in-out infinite; }
+
+  /* price-card shine: moved by transform (was animating "left", which forced layout) */
+  .price-card::after{
+    display:block; left:0; width:45%; transform:translate3d(-130%,0,0) skewX(-20deg);
+    animation:shine 7s ease-in-out infinite; will-change:transform;
+  }
+  @keyframes shine{ 0%,65%{ transform:translate3d(-130%,0,0) skewX(-20deg); } 100%{ transform:translate3d(330%,0,0) skewX(-20deg); } }
+
+  /* tab + staggered entrance (one-time, transform/opacity only) */
+  .calc-panel.active{ animation:panelIn .25s ease both; }
+  .calc-panel.active .card,
+  .calc-panel.active .results > *,
+  .calc-panel.active .share-quote-btn,
+  .calc-panel.active footer,
+  .calc-panel.active .rpt-actions,
+  .calc-panel.active .rpt-preview{ animation:rise .5s cubic-bezier(.2,.9,.25,1) both; }
+  .calc-panel.active .results > :nth-child(1){ animation-delay:.07s; }
+  .calc-panel.active .results > :nth-child(2){ animation-delay:.14s; }
+  .calc-panel.active .results > :nth-child(3){ animation-delay:.21s; }
+  .calc-panel.active .share-quote-btn{ animation-delay:.24s; }
+  .calc-panel.active footer{ animation-delay:.3s; }
+  .calc-panel.active .rpt-actions{ animation-delay:.08s; }
+  .calc-panel.active .rpt-preview{ animation-delay:.14s; }
+
+  /* heavy blur-behind effects stay off (they cause scroll jank), solid glass look instead */
+  .reset-btn,.switcher,.toast,.quote-modal-overlay,.rpt-actions{ -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+  .switcher{ background:rgba(30,37,46,.97); box-shadow:0 12px 28px -14px rgba(0,0,0,.7); will-change:transform; transform:translateZ(0); }
+  .switcher .pill{ box-shadow:inset 0 0 0 1px var(--pill), 0 8px 20px -10px var(--pill); }
+  .reset-btn{ background:rgba(35,43,53,.96); }
+  .card{ box-shadow:0 18px 36px -22px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.05); }
+  .price-card.recommended{ box-shadow:0 18px 38px -24px rgba(224,152,59,.7); }
+  .price-card.minimum{ box-shadow:0 18px 38px -24px rgba(76,111,224,.65); }
+  .segmented button.active{ box-shadow:0 6px 16px -8px rgba(224,152,59,.6), inset 0 0 0 1px var(--amber); transform:translateY(-1px); }
+  .share-quote-btn{ box-shadow:0 14px 28px -14px rgba(224,152,59,.7), inset 0 1px 0 rgba(255,255,255,.35); }
+  #panelProduct .share-quote-btn{ box-shadow:0 14px 28px -14px rgba(76,111,224,.75), inset 0 1px 0 rgba(255,255,255,.3); }
+  .quote-next-btn{ box-shadow:0 12px 24px -12px rgba(224,152,59,.7); }
+  .quote-whatsapp-btn{ box-shadow:0 12px 24px -12px rgba(37,211,102,.6); }
+  .rpt-btn.dl{ box-shadow:0 12px 24px -12px rgba(120,50,150,.6); }
+  .rpt-title-ic{ box-shadow:0 6px 14px rgba(91,63,181,.35); }
+  .quote-modal-overlay{ background:rgba(7,9,13,.8); }
+  .quote-modal{ box-shadow:0 30px 60px -24px rgba(0,0,0,.8); animation-duration:.38s; }
+  .toast{ background:rgb(41,24,22); }
+  .rpt-actions{ background:rgba(27,33,41,.98) !important; }
+  .rptS{ box-shadow:0 8px 24px rgba(0,0,0,.3) !important; }
+  .rpt-stage,.rpt-list{ contain:layout paint; }
+
+  /* price pop: transform only */
+  .pvalue.pop,.psub b.pop{ animation:pricePop .45s cubic-bezier(.2,.9,.3,1.3); }
+  @keyframes pricePop{ 0%{ transform:scale(1); } 35%{ transform:scale(1.07); } 100%{ transform:scale(1); } }
+
+  /* scrolling feel */
+  .rpt-list,.quote-modal,.rpt-viewer-body,.combo-list{ overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
+  html{ overscroll-behavior-y:none; }
+  @media (max-width:760px){
+    body::before{ animation-duration:40s; }
+  }
 </style>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -1501,7 +1573,7 @@ function showTape(e){ activate(tabTape, panelTape, 'tape', !!e); }
 function showProduct(e){ activate(tabProduct, panelProduct, 'product', !!e); }
 function showReport(e){
   activate(tabReport, panelReport, 'report', !!e);
-  if (window.__rptRender) window.__rptRender();
+  if (window.__rptRender) requestAnimationFrame(() => requestAnimationFrame(() => window.__rptRender()));
 }
 tabTape.addEventListener('click', showTape);
 tabProduct.addEventListener('click', showProduct);
@@ -2544,8 +2616,14 @@ evafoam:[['Black EVA foam, 4 mm ± 0.5 mm thick','Peel strength ≥ 18 N/inch wi
     const sh = $('rptSheet'), bd = $('rptBody');
     NOX = false; paint(); bd.style.zoom = 1;
     if (sh.offsetHeight > 1123){ NOX = true; paint(); }
-    let z = 1;
-    while (sh.offsetHeight > 1123 && z > 0.3){ z -= 0.02; bd.style.zoom = z; }
+    if (sh.offsetHeight > 1123){
+      let lo = 0.3, hi = 1;
+      for (let i = 0; i < 7; i++){
+        const mid = (lo + hi) / 2; bd.style.zoom = mid;
+        if (sh.offsetHeight > 1123) hi = mid; else lo = mid;
+      }
+      bd.style.zoom = lo;
+    }
   }
   function fit(){
     const f = $('rptFit'), s = $('rptScaler');
@@ -2563,7 +2641,8 @@ evafoam:[['Black EVA foam, 4 mm ± 0.5 mm thick','Peel strength ≥ 18 N/inch wi
     $('rptEmpty').hidden = true; cur = keys[0]; $('rptSp').selectedIndex = 0; store.set('selmex_rpt_sp','0'); say(''); sync(); render();
   };
 
-  $('rptParty').addEventListener('input', render);
+  let rq = 0;
+  $('rptParty').addEventListener('input', () => { if (rq) return; rq = requestAnimationFrame(() => { rq = 0; render(); }); });
   $('rptSp').addEventListener('change', () => { store.set('selmex_rpt_sp', $('rptSp').value); render(); });
   window.addEventListener('resize', () => { if ($('panelReport').classList.contains('active')) fit(); });
   window.addEventListener('orientationchange', () => setTimeout(render, 250));
