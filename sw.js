@@ -1,0 +1,57 @@
+/* Selmex PWA service worker. Bump VERSION whenever any file changes. */
+const VERSION = 'selmex-v1';
+const FONTS = 'selmex-fonts-v1';
+const CORE = [
+  './', 'index.html', 'manifest.webmanifest',
+  'assets/logo-header.jpg', 'assets/logo-sheet.jpg', 'assets/logo-quote.png',
+  'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon.png',
+  'vendor/html2canvas.min.js', 'vendor/jspdf.umd.min.js'
+];
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== FONTS).map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+
+  // Google Fonts: serve cached copy, refresh in background
+  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com'){
+    e.respondWith(caches.open(FONTS).then(async (cache) => {
+      const hit = await cache.match(req);
+      const net = fetch(req).then(r => { if (r && (r.ok || r.type === 'opaque')) cache.put(req, r.clone()); return r; }).catch(() => hit);
+      return hit || net;
+    }));
+    return;
+  }
+  if (url.origin !== location.origin) return;
+
+  // App page: open instantly from cache, update it in the background for the next visit
+  if (req.mode === 'navigate'){
+    e.respondWith(caches.open(VERSION).then(async (cache) => {
+      const hit = (await cache.match(req, { ignoreSearch: true })) || (await cache.match('index.html'));
+      const net = fetch(req).then(r => { if (r && r.ok) cache.put('index.html', r.clone()); return r; }).catch(() => hit);
+      return hit || net;
+    }));
+    return;
+  }
+
+  // Everything else (images, icons, libraries): cache first
+  e.respondWith(caches.open(VERSION).then(async (cache) => {
+    const hit = await cache.match(req);
+    if (hit) return hit;
+    const r = await fetch(req);
+    if (r && r.ok) cache.put(req, r.clone());
+    return r;
+  }));
+});
