@@ -1042,6 +1042,35 @@
   @media (max-width:760px){
     body::before{ animation-duration:40s; }
   }
+
+  /* ================= POUCH / BAGS (test phase) ================= */
+  :root{ --teal:#34D399; --teal-dim:rgba(52,211,153,.14); }
+  .switcher button .tab-badge{
+    position:absolute; top:3px; right:5px; padding:1px 5px; border-radius:5px;
+    font:700 8px 'IBM Plex Mono',monospace; letter-spacing:.6px; color:var(--teal); background:var(--teal-dim);
+  }
+  .switcher button.active.tab-pouch{ color:var(--teal); }
+  @media (max-width:520px){
+    .switcher button{ font-size:11.5px; }
+    .switcher button .tab-badge{ top:2px; right:2px; font-size:7px; padding:1px 4px; }
+  }
+  .pch-banner{
+    display:flex; gap:11px; align-items:flex-start; margin-bottom:16px; padding:12px 14px; border-radius:14px;
+    background:rgba(52,211,153,.07); border:1px solid rgba(52,211,153,.35); font-size:13px; line-height:1.5; color:var(--text-dim);
+  }
+  .pch-banner b{ color:var(--teal); font-weight:600; letter-spacing:.2px; }
+  .pch-dot{ flex:none; width:9px; height:9px; margin-top:5px; border-radius:50%; background:var(--teal); animation:pchPulse 2s ease-in-out infinite; }
+  @keyframes pchPulse{ 0%,100%{ transform:scale(1); opacity:1; } 50%{ transform:scale(1.5); opacity:.45; } }
+  #panelPouch .segmented button.active{ background:var(--teal-dim); border-color:var(--teal); color:var(--teal); box-shadow:0 6px 16px -8px rgba(52,211,153,.6), inset 0 0 0 1px var(--teal); }
+  #panelPouch .segmented button:hover{ border-color:var(--teal); }
+  #panelPouch .text-input:focus-within,#panelPouch .rupee-input:focus-within,#panelPouch .select-input:focus-within{ border-color:var(--teal); box-shadow:0 0 0 4px rgba(52,211,153,.18); }
+  #panelPouch .rupee-input input::placeholder{ color:#5d6b7c; }
+  .pch-sub{ margin-top:10px; padding:12px; border-radius:12px; background:rgba(15,19,25,.45); border:1px solid var(--line); }
+  .pch-sub[hidden]{ display:none; }
+  .pch-sub .field{ margin-bottom:0; }
+  .pch-need{ font-size:12.5px; color:var(--text-dim); }
+  .pch-formula{ margin-top:12px; font-size:12px; color:var(--text-dim); line-height:1.5; }
+  .pch-formula b{ color:var(--teal); font-family:'IBM Plex Mono',monospace; font-weight:500; }
 </style>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -1079,6 +1108,11 @@
     <button type="button" class="tab-report" id="tabReport">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M9 13h6M9 17h4"></path></svg>
       Test Report
+    </button>
+    <button type="button" class="tab-pouch" id="tabPouch">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>
+      Pouch / Bags
+      <span class="tab-badge">TEST</span>
     </button>
   </div>
 
@@ -1450,6 +1484,87 @@
     </div>
   </div>
 
+
+  <!-- ==================== POUCH / BAGS (TEST PHASE) ==================== -->
+  <div class="calc-panel" id="panelPouch">
+    <div class="pch-banner"><span class="pch-dot"></span><div><b>Test phase</b> &middot; The pouch / bag calculator is still being tested. Please double-check the price before quoting a customer.</div></div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="field">
+          <label>Product</label>
+          <div class="segmented" id="pchProd"></div>
+        </div>
+
+        <div class="field">
+          <label for="pchWid">Width</label>
+          <div class="rupee-input">
+            <input type="number" id="pchWid" min="0" step="any" inputmode="decimal" placeholder="0">
+            <span class="unit-suffix">inch</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="pchLen">Length</label>
+          <div class="rupee-input">
+            <input type="number" id="pchLen" min="0" step="any" inputmode="decimal" placeholder="0">
+            <span class="unit-suffix">inch</span>
+          </div>
+        </div>
+
+        <div class="field" id="pchFlapBox">
+          <label>Flap needed?</label>
+          <div class="segmented" id="pchFlapYn">
+            <button type="button" id="pchFy">Yes</button>
+            <button type="button" id="pchFn" class="active">No</button>
+          </div>
+          <div class="pch-sub" id="pchFlapSel" hidden>
+            <div class="field">
+              <label for="pchFlap">Flap size</label>
+              <div class="select-input">
+                <select id="pchFlap">
+                  <option value="0.5">1/2 inch</option>
+                  <option value="1">1 inch</option>
+                  <option value="1.5">1.5 inch</option>
+                  <option value="2">2 inch</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Layer</label>
+          <input type="hidden" id="pchLayer" value="2">
+          <div class="segmented" id="pchLayerSeg">
+            <button type="button" id="pchL2" class="active">2 Layer</button>
+            <button type="button" id="pchL3">3 Layer</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="pchGsm">GSM</label>
+          <div class="select-input"><select id="pchGsm"></select></div>
+        </div>
+      </div>
+
+      <div class="results">
+        <div class="price-card recommended" style="flex-direction:column; align-items:stretch;">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; width:100%;">
+            <div class="plabel">Price per piece<small>pouch / bag rate</small></div>
+            <div class="pvalue" id="pchOut">&ndash;</div>
+          </div>
+          <div class="psub">
+            <span id="pchNote" class="pch-need"></span>
+            <b>per piece</b>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>Product, width, length, flap, layer and GSM are the only inputs &mdash; everything else is automatic.</footer>
+  </div>
+
 </div>
 
 <script>
@@ -1529,7 +1644,7 @@
   }, { passive:true });
 
   /* price pulse when a value actually changes */
-  ['v-minimum','v-recommended','v-p-minimum','v-p-recommended','v-p-minimum-piece','v-p-recommended-piece'].forEach(id => {
+  ['v-minimum','v-recommended','v-p-minimum','v-p-recommended','v-p-minimum-piece','v-p-recommended-piece','pchOut'].forEach(id => {
     const el = document.getElementById(id); if (!el) return;
     let last = el.textContent;
     new MutationObserver(() => {
@@ -1547,10 +1662,12 @@ const panelTape = document.getElementById('panelTape');
 const panelProduct = document.getElementById('panelProduct');
 const tabReport = document.getElementById('tabReport');
 const panelReport = document.getElementById('panelReport');
+const tabPouch = document.getElementById('tabPouch');
+const panelPouch = document.getElementById('panelPouch');
 
 const switcherEl = document.querySelector('.switcher');
 const pillEl = document.getElementById('tabPill');
-const TAB_COLOR = { tape:'var(--amber)', product:'var(--blue)', report:'var(--violet)' };
+const TAB_COLOR = { tape:'var(--amber)', product:'var(--blue)', report:'var(--violet)', pouch:'var(--teal)' };
 function movePill(animate){
   const a = switcherEl.querySelector('button.active'); if (!a) return;
   if (animate === false) pillEl.style.transition = 'none';
@@ -1559,8 +1676,8 @@ function movePill(animate){
   if (animate === false){ void pillEl.offsetWidth; pillEl.style.transition = ''; }
 }
 function activate(tab, panel, name, byUser){
-  [tabTape, tabProduct, tabReport].forEach(t => t.classList.toggle('active', t === tab));
-  [panelTape, panelProduct, panelReport].forEach(p => p.classList.toggle('active', p === panel));
+  [tabTape, tabProduct, tabReport, tabPouch].forEach(t => t.classList.toggle('active', t === tab));
+  [panelTape, panelProduct, panelReport, panelPouch].forEach(p => p.classList.toggle('active', p === panel));
   switcherEl.style.setProperty('--pill', TAB_COLOR[name]);
   movePill();
   try { localStorage.setItem('selmex_tab', name); } catch(e){}
@@ -1578,12 +1695,14 @@ function showReport(e){
 tabTape.addEventListener('click', showTape);
 tabProduct.addEventListener('click', showProduct);
 tabReport.addEventListener('click', showReport);
+function showPouch(e){ activate(tabPouch, panelPouch, 'pouch', !!e); }
+tabPouch.addEventListener('click', showPouch);
 window.addEventListener('resize', () => movePill(false));
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => movePill(false));
 movePill(false);
 try {
   const saved = localStorage.getItem('selmex_tab');
-  if (saved === 'product') showProduct(); else if (saved === 'report') showReport();
+  if (saved === 'product') showProduct(); else if (saved === 'report') showReport(); else if (saved === 'pouch') showPouch();
 } catch(e){}
 
 /* =============== BOPP TAPE CALCULATOR LOGIC =============== */
@@ -2488,6 +2607,7 @@ try {
 /* =============== Shared reset button (resets whichever tab is active) =============== */
 document.getElementById('resetBtn').addEventListener('click', () => {
   if (panelReport.classList.contains('active')) { window.__rptReset(); return; }
+  if (panelPouch.classList.contains('active')) { window.__pchReset(); return; }
   if (panelTape.classList.contains('active')) {
     window.__tapeCalc.defaults();
   } else {
@@ -2710,6 +2830,75 @@ evafoam:[['Black EVA foam, 4 mm ± 0.5 mm thick','Peel strength ≥ 18 N/inch wi
   $('rptViewerClose').addEventListener('click', closeViewer);
   sync();
   render();
+})();
+</script>
+
+<script>
+/* =============== Pouch / Bags calculator (test phase) =============== */
+(function(){
+  // ===== EDIT HERE: GSM rates (null = rate not provided yet) =====
+  const RATES={
+    2:{30:0.0057,40:0.0071,50:0.0085,60:0.0099,70:0.0113,80:0.0127,90:0.0141,100:0.0155,110:0.0168,120:0.0183},
+    3:{100:0.0185,110:0.0210,120:0.0219}
+  };
+  // Flap addition to length = flap inch x 2
+  const FLAP_MULT=2;
+  // Products shown at top; flap option appears for all for now
+  const PRODUCTS=[{n:"Bubble Bag",flap:true},{n:"HMHD",flap:true},{n:"E.P.E",flap:true}];
+  let prod=0,flapOn=false;
+  const $=id=>document.getElementById(id);
+
+  function tabs(){
+    const box=$("pchProd"); box.innerHTML="";
+    PRODUCTS.forEach((p,i)=>{
+      const b=document.createElement("button"); b.type="button";
+      b.className=(i===prod?"active":""); b.textContent=p.n;
+      b.onclick=()=>{prod=i;tabs();setup();calc()};
+      box.appendChild(b);
+    });
+  }
+  function setup(){
+    $("pchFlapBox").hidden=!PRODUCTS[prod].flap;
+    if(!PRODUCTS[prod].flap){flapOn=false;flapUI()}
+  }
+  function flapUI(){
+    $("pchFy").classList.toggle("active",flapOn);
+    $("pchFn").classList.toggle("active",!flapOn);
+    $("pchFlapSel").hidden=!flapOn;
+  }
+  function gsmList(){
+    const l=$("pchLayer").value,s=$("pchGsm");
+    s.innerHTML="";
+    if(!l){s.innerHTML='<option value="">Select layer first</option>';return}
+    s.innerHTML='<option value="">Select GSM</option>'+Object.keys(RATES[l]).map(g=>`<option value="${g}">${g} GSM</option>`).join("");
+  }
+  function calc(){
+    const L=parseFloat($("pchLen").value),W=parseFloat($("pchWid").value),l=$("pchLayer").value,g=$("pchGsm").value;
+    $("pchOut").textContent="–";$("pchNote").textContent="";
+    if(!(L>0)||!(W>0)||!l||!g){const m=[];if(!(L>0))m.push("length");if(!(W>0))m.push("width");if(!l)m.push("layer");else if(!g)m.push("GSM");$("pchNote").textContent="Still needed: "+m.join(", ");return}
+    const add=flapOn?parseFloat($("pchFlap").value)*FLAP_MULT:0,eL=L+add,rate=RATES[l][g];
+    if(rate==null){$("pchNote").textContent="Rate for this GSM is not set yet";return}
+    const p=eL*W*2*rate;
+    $("pchOut").textContent="₹ "+p.toFixed(2);
+  }
+  function setLayer(v){
+    $("pchLayer").value=v;
+    $("pchL2").classList.toggle("active",v==="2");
+    $("pchL3").classList.toggle("active",v==="3");
+    gsmList();calc();
+  }
+
+  $("pchFy").onclick=()=>{flapOn=true;flapUI();calc()};
+  $("pchFn").onclick=()=>{flapOn=false;flapUI();calc()};
+  ["pchLen","pchWid","pchFlap","pchGsm"].forEach(i=>{$(i).addEventListener("input",calc);$(i).addEventListener("change",calc);$(i).addEventListener("keyup",calc)});
+  $("pchL2").onclick=()=>setLayer("2");
+  $("pchL3").onclick=()=>setLayer("3");
+
+  window.__pchReset=()=>{
+    $("pchLen").value="";$("pchWid").value="";$("pchFlap").selectedIndex=0;
+    prod=0;flapOn=false;tabs();setup();flapUI();setLayer("2");
+  };
+  tabs();setup();gsmList();calc();
 })();
 </script>
 </body>
