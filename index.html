@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Selmex Price Calculators</title>
+<meta name="theme-color" content="#1B2129">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -199,6 +200,7 @@
     min-width:0;
   }
   .rupee-input input{ padding:10px 10px 10px 0; }
+  .rupee-input input:first-child{ padding-left:14px; }
   .rupee-input span:first-child{ padding-left:10px; }
   .select-input{
     position:relative;
@@ -419,7 +421,7 @@
   }
   .quote-modal-overlay.open{ display:flex; }
   .quote-modal{
-    background:var(--bg, #14161c);
+    background:#1b2129;
     border:1px solid var(--line);
     border-radius:14px;
     padding:22px;
@@ -676,43 +678,298 @@
     .rpt-btns{ order:1; }
   }
   /* the A4 sheet itself stays white / print-styled so the PDF looks the same */
-  #rptSheet{ background:#fff; color:#23243a; width:794px; min-height:1123px; margin:0 auto; box-shadow:0 12px 40px rgba(0,0,0,.35); display:flex; flex-direction:column; font:14px Inter,"Segoe UI",Roboto,Arial,sans-serif; position:relative; overflow:hidden; border-radius:4px; text-align:left; }
-  #rptSheet *{ box-sizing:border-box; }
-  #rptSheet .hd{ padding:26px 36px 0; display:flex; justify-content:space-between; align-items:center; gap:20px; }
-  #rptSheet .hd img{ height:70px; display:block; background:none; padding:0; border-radius:0; box-shadow:none; width:auto; }
-  #rptSheet .co{ font:700 11px Georgia,serif; margin-top:4px; letter-spacing:.4px; }
-  #rptSheet .addr{ display:flex; gap:22px; }
-  #rptSheet .addr div{ font-size:9.6px; line-height:1.55; color:#444; border-left:3px solid #e63429; padding-left:9px; max-width:190px; }
-  #rptSheet .addr div+div{ border-color:#3f2a77; }
-  #rptSheet .addr b{ display:block; font-size:10.5px; color:#23243a; margin-bottom:2px; }
-  #rptSheet .cn{ margin:14px 36px 0; padding:8px 14px; background:#f6f4fa; border-radius:8px; font-size:10.5px; color:#23243a; display:flex; justify-content:space-between; gap:10px 18px; }
-  #rptSheet .cn b{ color:#fff; background:#3f2a77; border-radius:4px; padding:2px 7px; margin-right:6px; font-size:9.5px; }
-  #rptSheet .cn div+div{ border-left:1px solid #cfc9e3; padding-left:18px; }
-  #rptSheet .band{ height:30px; margin-top:16px; background:#e63429; position:relative; }
-  #rptSheet .band::after{ content:""; position:absolute; inset:0 0 0 52%; background:#3f2a77; clip-path:polygon(7% 0,100% 0,100% 100%,0 100%); }
-  #rptSheet .band::before{ content:""; position:absolute; inset:0 0 0 40%; width:14%; background:repeating-linear-gradient(115deg,#fff 0 5px,transparent 5px 14px); opacity:.9; clip-path:polygon(12% 0,100% 0,88% 100%,0 100%); z-index:1; }
-  #rptSheet .bd{ padding:24px 36px 20px; flex:1; }
-  #rptSheet .bd h2{ font-size:24px; margin:0 0 14px; letter-spacing:-.3px; color:#3f2a77; display:flex; align-items:center; gap:10px; font-weight:700; }
-  #rptSheet .bd h2::before{ content:""; width:6px; height:26px; border-radius:3px; background:linear-gradient(#e63429,#3f2a77); }
-  #rptSheet .meta{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:0 0 18px; }
-  #rptSheet .meta div{ background:#faf9fc; border:1px solid #e6e3f0; border-radius:8px; padding:9px 11px; font-size:13px; }
-  #rptSheet .meta b{ display:block; font-size:9.5px; color:#6a6e86; font-weight:600; margin-bottom:2px; }
-  #rptSheet table{ width:100%; border-collapse:separate; border-spacing:0; margin:6px 0 14px; font-size:13.5px; border:1px solid #e0dcec; border-radius:8px; overflow:hidden; }
-  #rptSheet th{ background:#3f2a77; color:#fff; font-weight:600; }
-  #rptSheet th, #rptSheet td{ padding:7px 10px; text-align:left; }
-  #rptSheet td{ border-top:1px solid #ece9f4; }
-  #rptSheet tr:nth-child(even) td{ background:#faf9fc; }
-  #rptSheet h3{ font-size:14px; margin:16px 0 4px; color:#23243a; border-bottom:2px solid #e63429; display:inline-block; padding-bottom:2px; font-weight:700; }
-  #rptSheet p{ margin:0 0 8px; line-height:1.5; }
-  #rptSheet ul{ margin:6px 0 8px 18px; padding:0; line-height:1.6; font-size:13.5px; }
-  #rptSheet .note{ font-size:13px; color:#555; line-height:1.5; }
-  #rptSheet .cta{ margin:14px 0 8px; padding:8px 14px; border-radius:8px; background:linear-gradient(120deg,#3f2a77,#e63429); color:#fff; font-size:13px; line-height:1.45; }
-  #rptSheet .cta b{ font-size:13.5px; }
-  #rptSheet .two{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:8px; }
-  #rptSheet .two>div{ background:#faf9fc; border:1px solid #e6e3f0; border-radius:8px; padding:2px 14px 8px; }
-  #rptSheet .two h3{ margin-top:10px; }
-  #rptSheet .disc{ font-size:14px; color:#444; line-height:1.55; border-top:1px dashed #bbb; padding-top:10px; }
-  #rptSheet .ft{ background:#3f2a77; color:#fff; font-size:9.5px; padding:10px 36px; display:flex; justify-content:space-between; gap:16px; border-top:4px solid #e63429; }
+  .rptS{ background:#fff; color:#23243a; width:794px; min-height:1123px; margin:0 auto; box-shadow:0 12px 40px rgba(0,0,0,.35); display:flex; flex-direction:column; font:15.5px Inter,"Segoe UI",Roboto,Arial,sans-serif; position:relative; overflow:hidden; border-radius:4px; text-align:left; }
+  .rptS *{ box-sizing:border-box; }
+  .rptS .hd{ padding:20px 36px 0; display:flex; justify-content:space-between; align-items:center; gap:20px; }
+  .rptS .hd img{ height:60px; display:block; background:none; padding:0; border-radius:0; box-shadow:none; width:auto; }
+  .rptS .co{ font:700 12.5px Georgia,serif; margin-top:4px; letter-spacing:.4px; }
+  .rptS .addr{ display:flex; gap:22px; }
+  .rptS .addr div{ font-size:11px; line-height:1.5; color:#444; border-left:3px solid #e63429; padding-left:9px; max-width:190px; }
+  .rptS .addr div+div{ border-color:#3f2a77; }
+  .rptS .addr b{ display:block; font-size:12px; color:#23243a; margin-bottom:2px; }
+  .rptS .cn{ margin:10px 36px 0; padding:8px 14px; background:#f6f4fa; border-radius:8px; font-size:12px; color:#23243a; display:flex; justify-content:space-between; gap:10px 18px; }
+  .rptS .cn b{ color:#fff; background:#3f2a77; border-radius:4px; padding:2px 7px; margin-right:6px; font-size:11px; }
+  .rptS .cn div+div{ border-left:1px solid #cfc9e3; padding-left:18px; }
+  .rptS .band{ height:24px; margin-top:12px; background:#e63429; position:relative; }
+  .rptS .band::after{ content:""; position:absolute; inset:0 0 0 52%; background:#3f2a77; clip-path:polygon(7% 0,100% 0,100% 100%,0 100%); }
+  .rptS .band::before{ content:""; position:absolute; inset:0 0 0 40%; width:14%; background:repeating-linear-gradient(115deg,#fff 0 5px,transparent 5px 14px); opacity:.9; clip-path:polygon(12% 0,100% 0,88% 100%,0 100%); z-index:1; }
+  .rptS .bd{ padding:16px 34px 12px; flex:1; }
+  .rptS .bd h2{ font-size:28px; margin:0 0 10px; letter-spacing:-.3px; color:#3f2a77; display:flex; align-items:center; gap:10px; font-weight:700; }
+  .rptS .bd h2::before{ content:""; width:6px; height:26px; border-radius:3px; background:linear-gradient(#e63429,#3f2a77); }
+  .rptS .meta{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:0 0 12px; }
+  .rptS .meta div{ background:#faf9fc; border:1px solid #e6e3f0; border-radius:8px; padding:8px 11px; font-size:15px; }
+  .rptS .meta b{ display:block; font-size:11px; color:#6a6e86; font-weight:600; margin-bottom:2px; }
+  .rptS table{ width:100%; border-collapse:separate; border-spacing:0; margin:6px 0 12px; font-size:17.5px; border:1px solid #e0dcec; border-radius:8px; overflow:hidden; }
+  .rptS th{ background:#3f2a77; color:#fff; font-weight:600; }
+  .rptS th, .rptS td{ padding:4.5px 10px; text-align:left; }
+  .rptS td{ border-top:1px solid #ece9f4; }
+  .rptS tr:nth-child(even) td{ background:#faf9fc; }
+  .rptS h3{ font-size:18px; margin:10px 0 4px; color:#23243a; border-bottom:2px solid #e63429; display:inline-block; padding-bottom:2px; font-weight:700; }
+  .rptS p{ margin:0 0 8px; line-height:1.45; font-size:16.5px; }.rptS p.disc{ font-size:13.5px; }
+  .rptS ul{ margin:6px 0 8px 18px; padding:0; line-height:1.45; font-size:16.5px; }
+  .rptS .note{ font-size:14.5px; color:#555; line-height:1.5; }
+  .rptS .cta{ margin:14px 0 8px; padding:8px 14px; border-radius:8px; background:linear-gradient(120deg,#3f2a77,#e63429); color:#fff; font-size:14.5px; line-height:1.45; }
+  .rptS .cta b{ font-size:15.5px; }
+  .rptS .two{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:8px; }
+  .rptS .two>div{ background:#faf9fc; border:1px solid #e6e3f0; border-radius:8px; padding:2px 14px 6px; min-width:0; }
+  .rptS .two ul{ margin-left:16px; }
+  .rptS .two h3{ margin-top:10px; }
+  .rptS .disc{ font-size:14px; color:#444; line-height:1.55; border-top:1px dashed #bbb; padding-top:10px; }
+  .rptS .ft{ background:#3f2a77; color:#fff; font-size:11px; padding:10px 36px; display:flex; justify-content:space-between; gap:16px; border-top:4px solid #e63429; }
+
+  /* multi-product picker */
+  .rpt-count{ margin-left:auto; font-style:normal; font:500 11px 'IBM Plex Mono',monospace; color:var(--violet); background:var(--violet-dim); padding:2px 8px; border-radius:20px; }
+  .rpt-tools{ display:flex; gap:8px; margin:10px 0 8px; }
+  .rpt-tools button{ flex:1; min-height:38px; background:var(--base); border:1px solid var(--line); color:var(--text-dim); border-radius:9px; font:500 12.5px 'IBM Plex Sans',sans-serif; cursor:pointer; transition:all .15s; -webkit-tap-highlight-color:transparent; }
+  .rpt-tools button:hover{ color:var(--violet); border-color:var(--violet); }
+  .rpt-tools button:active{ transform:scale(.97); }
+  .rpt-list{ max-height:268px; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; border:1px solid var(--line); border-radius:10px; background:var(--base); padding:4px; }
+  .rpt-item{ display:flex; align-items:center; gap:11px; padding:10px; min-height:44px; border-radius:8px; cursor:pointer; font-size:13.5px; line-height:1.3; -webkit-tap-highlight-color:transparent; transition:background .12s; }
+  .rpt-item[hidden], .rpt-empty[hidden]{ display:none; }
+  .rpt-item:hover{ background:rgba(255,255,255,.04); }
+  .rpt-item.on{ background:var(--violet-dim); }
+  .rpt-item.view{ box-shadow:inset 0 0 0 1px var(--violet); }
+  .rpt-item input{ position:absolute; opacity:0; pointer-events:none; width:1px; height:1px; }
+  .rpt-box{ flex:none; width:20px; height:20px; border-radius:6px; border:1.5px solid var(--text-dim); display:grid; place-items:center; transition:all .12s; }
+  .rpt-item.on .rpt-box{ background:linear-gradient(135deg,#5b3fb5,#e63429); border-color:transparent; }
+  .rpt-item.on .rpt-box::after{ content:""; width:9px; height:5px; border-left:2px solid #fff; border-bottom:2px solid #fff; transform:rotate(-45deg) translate(1px,-1px); }
+  .rpt-item input:focus-visible + .rpt-box{ outline:2px solid var(--violet); outline-offset:2px; }
+  .rpt-empty{ padding:14px; text-align:center; font-size:12.5px; color:var(--text-dim); }
+  .rpt-pager{ display:flex; align-items:center; gap:6px; }
+  .rpt-pager button{ width:34px; height:34px; border-radius:9px; background:var(--panel); border:1px solid var(--line); color:var(--text); font-size:18px; line-height:1; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .rpt-pager button:disabled{ opacity:.35; cursor:default; }
+  .rpt-pager button:not(:disabled):hover{ border-color:var(--violet); color:var(--violet); }
+  .rpt-pager span{ min-width:46px; text-align:center; font:500 12px 'IBM Plex Mono',monospace; }
+  .rpt-zoomhint{ margin:8px 2px 0; text-align:center; font-size:12px; color:var(--text-dim); }
+  #rptFit{ cursor:zoom-in; }
+  .rpt-viewer{ position:fixed; inset:0; z-index:100; background:rgba(10,13,18,.96); display:none; flex-direction:column; }
+  .rpt-viewer.open{ display:flex; }
+  .rpt-viewer-bar{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 14px calc(10px); padding-top:calc(10px + env(safe-area-inset-top,0px)); color:var(--text); font-size:13px; border-bottom:1px solid var(--line); }
+  .rpt-viewer-bar button{ min-height:40px; padding:0 18px; border-radius:10px; border:1px solid var(--line); background:var(--panel); color:var(--text); font:600 13.5px 'IBM Plex Sans',sans-serif; cursor:pointer; }
+  .rpt-viewer-body{ flex:1; overflow:auto; -webkit-overflow-scrolling:touch; padding:14px; touch-action:pan-x pan-y pinch-zoom; }
+  .rpt-viewer-body .rptS{ margin:0 auto; flex:none; }
+  .rpt-now{ margin:-2px 2px 10px; font-size:12px; color:var(--text-dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .rpt-preview-head{ margin-bottom:8px; }
+  .rpt-btn:disabled:not(.busy){ cursor:not-allowed; filter:grayscale(.5); }
+
+  /* ======================================================================
+     POLISH LAYER: modern look, motion and mobile fixes
+     ====================================================================== */
+  html{ scroll-behavior:smooth; scroll-padding-top:92px; -webkit-text-size-adjust:100%; }
+  body{ overflow-x:hidden; }
+  body.modal-open{ overflow:hidden; }
+  button{ touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+  body::before{
+    content:""; position:fixed; inset:-10%; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(520px 380px at 12% 8%, rgba(224,152,59,.13), transparent 62%),
+      radial-gradient(560px 420px at 92% 14%, rgba(76,111,224,.13), transparent 62%),
+      radial-gradient(680px 480px at 50% 108%, rgba(167,139,250,.10), transparent 62%);
+    animation:ambient 24s ease-in-out infinite alternate;
+  }
+  @keyframes ambient{ to{ transform:translate3d(0,-22px,0) scale(1.06); } }
+  .wrap{ padding-left:max(20px,env(safe-area-inset-left)); padding-right:max(20px,env(safe-area-inset-right)); }
+
+  /* header */
+  .logo-badge img{ animation:floaty 6s ease-in-out infinite; box-shadow:0 14px 34px -10px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.06); }
+  @keyframes floaty{ 50%{ transform:translateY(-3px); } }
+  header h1{
+    font-size:clamp(21px,5.4vw,28px); font-weight:700; letter-spacing:-.2px;
+    background:linear-gradient(90deg,#fff 0%,#d5dbe4 45%,var(--amber) 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  header p{ max-width:520px; margin:6px auto 0; line-height:1.5; }
+  .reset-btn{ background:rgba(35,43,53,.8); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); transition:transform .5s cubic-bezier(.2,.9,.25,1), border-color .2s, color .2s; }
+  .reset-btn:hover{ transform:rotate(-180deg); }
+  .reset-btn:active{ transform:rotate(-180deg) scale(.9); }
+
+  /* sticky glass tab switcher with sliding pill */
+  .switcher{
+    position:sticky; top:max(10px,env(safe-area-inset-top)); z-index:30; isolation:isolate;
+    background:rgba(30,37,46,.72); backdrop-filter:blur(18px) saturate(150%); -webkit-backdrop-filter:blur(18px) saturate(150%);
+    border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:6px;
+    box-shadow:0 16px 40px -16px rgba(0,0,0,.65);
+    --pill:var(--amber);
+  }
+  .switcher .pill{
+    position:absolute; top:6px; bottom:6px; left:0; width:0; z-index:-1; border-radius:11px;
+    background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02)), var(--panel-2);
+    box-shadow:inset 0 0 0 1px var(--pill), 0 8px 22px -8px var(--pill);
+    transition:transform .42s cubic-bezier(.2,.9,.25,1), width .42s cubic-bezier(.2,.9,.25,1), box-shadow .3s;
+  }
+  .switcher button{ position:relative; border-radius:11px; transition:color .25s, transform .15s; }
+  .switcher button:active{ transform:scale(.97); }
+  .switcher button.active,
+  .switcher button.active.tab-tape,
+  .switcher button.active.tab-product,
+  .switcher button.active.tab-report{ background:none; box-shadow:none; }
+  .switcher button svg{ transition:transform .3s cubic-bezier(.2,.9,.25,1); }
+  .switcher button.active svg{ transform:scale(1.12) rotate(-6deg); }
+
+  /* panel + staggered entrance */
+  .calc-panel.active{ animation:panelIn .28s ease both; }
+  @keyframes panelIn{ from{ opacity:0; } to{ opacity:1; } }
+  @keyframes rise{ from{ opacity:0; transform:translateY(16px); } to{ opacity:1; transform:none; } }
+  .calc-panel.active .card,
+  .calc-panel.active .results > *,
+  .calc-panel.active .share-quote-btn,
+  .calc-panel.active footer,
+  .calc-panel.active .rpt-actions,
+  .calc-panel.active .rpt-preview{ animation:rise .55s cubic-bezier(.2,.9,.25,1) both; }
+  .calc-panel.active .results > :nth-child(1){ animation-delay:.08s; }
+  .calc-panel.active .results > :nth-child(2){ animation-delay:.16s; }
+  .calc-panel.active .results > :nth-child(3){ animation-delay:.24s; }
+  .calc-panel.active .share-quote-btn{ animation-delay:.28s; }
+  .calc-panel.active footer{ animation-delay:.34s; }
+  .calc-panel.active .rpt-actions{ animation-delay:.1s; }
+  .calc-panel.active .rpt-preview{ animation-delay:.16s; }
+
+  /* cards */
+  .card{
+    background:linear-gradient(180deg,rgba(46,57,71,.55),rgba(35,43,53,.9));
+    border:1px solid rgba(255,255,255,.07); border-radius:18px; padding:22px;
+    box-shadow:0 24px 50px -26px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.05);
+  }
+  .field label{ font-weight:500; letter-spacing:.2px; }
+
+  /* inputs */
+  .text-input,.rupee-input,.select-input,.combo-input,.width-display-wrap{ border-radius:12px; background:rgba(15,19,25,.55); transition:border-color .2s, box-shadow .2s, background .2s; }
+  .text-input:hover,.rupee-input:hover,.select-input:hover,.combo-input:hover,.width-display-wrap:hover{ border-color:#4a586a; }
+  .text-input:focus-within,.rupee-input:focus-within,.select-input:focus-within,.combo-input:focus-within,.width-display-wrap:focus-within{
+    border-color:var(--amber); box-shadow:0 0 0 4px rgba(224,152,59,.16); background:rgba(15,19,25,.8);
+  }
+  #panelProduct .rupee-input:focus-within,#panelProduct .select-input:focus-within,#panelProduct .width-display-wrap:focus-within{ border-color:var(--blue); box-shadow:0 0 0 4px rgba(76,111,224,.2); }
+  #panelReport .text-input:focus-within,#panelReport .select-input:focus-within{ box-shadow:0 0 0 4px rgba(167,139,250,.2); }
+  input[type=number]{ -moz-appearance:textfield; appearance:textfield; }
+  input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{ -webkit-appearance:none; margin:0; }
+  input::placeholder{ color:#6c7a8b; }
+  .select-input::after,.combo-input .combo-toggle::after{ transition:transform .25s; }
+  .combo-input.is-open .combo-toggle::after{ transform:rotate(225deg); }
+  .combo-list{ border-radius:12px; box-shadow:0 22px 44px -12px rgba(0,0,0,.65); padding:4px; }
+  .combo-list.open{ animation:menuIn .2s cubic-bezier(.2,.9,.25,1); }
+  @keyframes menuIn{ from{ opacity:0; transform:translateY(-6px) scale(.98); } to{ opacity:1; transform:none; } }
+  .combo-list .combo-option{ border-radius:8px; transition:background .12s; }
+  .combo-list .combo-option:hover,.combo-list .combo-option:active{ background:rgba(224,152,59,.18); }
+
+  .width-control .step-btn{ border-radius:12px; width:42px; height:42px; transition:all .15s, transform .12s; }
+  .width-control .step-btn:active:not(:disabled){ transform:scale(.9); }
+  .width-control .step-btn:disabled{ opacity:.35; cursor:not-allowed; }
+  .width-control .step-btn:not(:disabled):hover{ border-color:var(--blue); color:var(--blue); }
+
+  .segmented{ gap:8px; }
+  .segmented button{ border-radius:12px; padding:11px 6px; min-height:44px; transition:all .2s cubic-bezier(.2,.9,.25,1); }
+  .segmented button:active{ transform:scale(.95); }
+  .segmented button.active{ box-shadow:0 8px 20px -8px rgba(224,152,59,.6), inset 0 0 0 1px var(--amber); transform:translateY(-1px); }
+
+  .helper-note b{ color:var(--amber); font-family:'IBM Plex Mono',monospace; }
+  #panelProduct .helper-note b{ color:#8fa5f0; }
+
+  /* price cards */
+  .price-card{ border-radius:18px; position:relative; overflow:hidden; }
+  .price-card::after{
+    content:""; position:absolute; top:0; bottom:0; left:-60%; width:40%; transform:skewX(-20deg);
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.07),transparent); animation:shine 6s ease-in-out infinite;
+    pointer-events:none;
+  }
+  @keyframes shine{ 0%,70%{ left:-60%; } 100%{ left:140%; } }
+  .price-card.recommended{ box-shadow:0 24px 50px -28px rgba(224,152,59,.7); }
+  .price-card.minimum{ box-shadow:0 24px 50px -28px rgba(76,111,224,.6); }
+  .pvalue{ font-variant-numeric:tabular-nums; display:inline-block; transform-origin:right center; }
+  .pvalue.pop,.psub b.pop{ animation:pricePop .5s cubic-bezier(.2,.9,.3,1.3); }
+  .psub b{ display:inline-block; transform-origin:right center; }
+  @keyframes pricePop{ 0%{ transform:scale(1); filter:brightness(1); } 35%{ transform:scale(1.07); filter:brightness(1.4); } 100%{ transform:scale(1); filter:brightness(1); } }
+
+  /* primary buttons */
+  .share-quote-btn{
+    min-height:54px; border:0; border-radius:16px; font-size:15px; letter-spacing:.2px; margin-top:18px;
+    color:#1d1306; background:linear-gradient(135deg,#f0ad52,#d4862c);
+    box-shadow:0 18px 34px -14px rgba(224,152,59,.7), inset 0 1px 0 rgba(255,255,255,.35);
+    transition:transform .15s, box-shadow .2s, filter .2s;
+  }
+  .share-quote-btn:hover{ filter:brightness(1.07); box-shadow:0 22px 40px -14px rgba(224,152,59,.8), inset 0 1px 0 rgba(255,255,255,.35); background:linear-gradient(135deg,#f0ad52,#d4862c); }
+  .share-quote-btn:active{ transform:scale(.98); }
+  #panelProduct .share-quote-btn{ color:#fff; background:linear-gradient(135deg,#6a88f5,#3d58c9); box-shadow:0 18px 34px -14px rgba(76,111,224,.75), inset 0 1px 0 rgba(255,255,255,.3); }
+  #panelProduct .share-quote-btn:hover{ background:linear-gradient(135deg,#6a88f5,#3d58c9); box-shadow:0 22px 40px -14px rgba(76,111,224,.85), inset 0 1px 0 rgba(255,255,255,.3); }
+  footer{ line-height:1.55; padding:0 6px; }
+
+  .share-quote-btn,.quote-next-btn,.rpt-btn,.segmented button,.quote-choice-btn,.switcher button,.quote-whatsapp-btn,.rpt-tools button,.step-btn,.quote-download-btn,.quote-cancel-btn{ position:relative; overflow:hidden; }
+  .ripple{ position:absolute; border-radius:50%; background:rgba(255,255,255,.28); transform:scale(0); animation:ripple .6s ease-out forwards; pointer-events:none; }
+  @keyframes ripple{ to{ transform:scale(1); opacity:0; } }
+
+  /* quote popup */
+  .quote-modal-overlay{ background:rgba(7,9,13,.66); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+  .quote-modal-overlay.open{ animation:ovIn .25s ease; }
+  @keyframes ovIn{ from{ opacity:0; } to{ opacity:1; } }
+  .quote-modal{
+    background:linear-gradient(180deg,#252d38,#1b2129); border:1px solid rgba(255,255,255,.09); border-radius:24px; padding:24px;
+    box-shadow:0 50px 90px -24px rgba(0,0,0,.8); overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
+    animation:modalIn .4s cubic-bezier(.2,.9,.25,1);
+  }
+  @keyframes modalIn{ from{ opacity:0; transform:translateY(30px) scale(.97); } to{ opacity:1; transform:none; } }
+  .quote-modal h3{ font-size:18px; font-weight:600; }
+  #quoteDetailsStep,#quotePreviewStep,#quoteDetailsStepProduct,#quotePreviewStepProduct{ animation:stepIn .35s cubic-bezier(.2,.9,.25,1); }
+  @keyframes stepIn{ from{ opacity:0; transform:translateX(14px); } to{ opacity:1; transform:none; } }
+  .quote-choice-btn,.quote-next-btn,.quote-cancel-btn,.quote-whatsapp-btn,.quote-download-btn{ border-radius:14px; min-height:46px; transition:all .18s, transform .12s; }
+  .quote-choice-btn:active,.quote-next-btn:active,.quote-cancel-btn:active,.quote-whatsapp-btn:active,.quote-download-btn:active{ transform:scale(.97); }
+  .quote-next-btn{ background:linear-gradient(135deg,#f0ad52,#d4862c); border:0; box-shadow:0 14px 28px -12px rgba(224,152,59,.7); }
+  .quote-next-btn:hover{ background:linear-gradient(135deg,#f0ad52,#d4862c); filter:brightness(1.07); }
+  .quote-whatsapp-btn{ background:linear-gradient(135deg,#2ee077,#1fa855); border:0; color:#06210f; box-shadow:0 14px 28px -12px rgba(37,211,102,.6); }
+  .quote-whatsapp-btn:hover{ background:linear-gradient(135deg,#2ee077,#1fa855); filter:brightness(1.06); }
+  .quote-download-btn{ display:inline-flex; align-items:center; justify-content:center; padding:0 20px; }
+  .quote-cancel-btn{ padding:0 20px; }
+  #quoteCanvas,#quoteCanvasProduct{ width:100% !important; height:auto !important; border-radius:14px; box-shadow:0 20px 40px -20px rgba(0,0,0,.7); }
+  .quote-shake,.shake{ animation:shake .42s cubic-bezier(.36,.07,.19,.97); border-color:var(--red) !important; box-shadow:0 0 0 4px rgba(228,64,47,.2) !important; }
+  @keyframes shake{ 10%,90%{ transform:translateX(-1px); } 20%,80%{ transform:translateX(3px); } 30%,50%,70%{ transform:translateX(-5px); } 40%,60%{ transform:translateX(5px); } }
+
+  /* toast */
+  .toast{
+    position:fixed; left:50%; top:calc(16px + env(safe-area-inset-top)); z-index:2000;
+    transform:translate(-50%,-30px); opacity:0; pointer-events:none; max-width:min(92vw,420px);
+    padding:12px 18px; border-radius:14px; font-size:13.5px; font-weight:500; text-align:center;
+    background:rgba(41,24,22,.94); color:#ffd9d4; border:1px solid rgba(228,64,47,.55);
+    backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); box-shadow:0 20px 40px -12px rgba(0,0,0,.6);
+    transition:opacity .25s, transform .35s cubic-bezier(.2,.9,.25,1);
+  }
+  .toast.show{ opacity:1; transform:translate(-50%,0); }
+
+  /* report tab polish */
+  .rpt-title-ic{ animation:floaty 5s ease-in-out infinite; }
+  .rpt-stage{ border-radius:18px; background:linear-gradient(180deg,rgba(46,57,71,.45),rgba(30,37,46,.85)); box-shadow:0 24px 50px -26px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.05); }
+  .rpt-btn{ border-radius:16px; min-height:54px; }
+  .rpt-btn.dl{ background:linear-gradient(135deg,#6a45d1,#e63429); }
+  .rpt-list{ scroll-behavior:smooth; border-radius:12px; background:rgba(15,19,25,.55); }
+  .rpt-item{ transition:background .18s, box-shadow .18s, transform .12s; }
+  .rpt-item:active{ transform:scale(.985); }
+  .rpt-item.on .rpt-box{ animation:tick .3s cubic-bezier(.2,.9,.3,1.4); }
+  @keyframes tick{ from{ transform:scale(.6); } to{ transform:scale(1); } }
+  .rpt-tools button{ border-radius:10px; }
+  .rpt-viewer{ background:rgba(8,10,14,.97); }
+  .rpt-viewer.open{ animation:ovIn .25s ease; }
+  .rpt-viewer.open .rptS{ animation:rise .45s cubic-bezier(.2,.9,.25,1) both; }
+  #rptFit{ transition:box-shadow .25s; }
+  #rptFit:hover{ box-shadow:0 0 0 2px var(--violet); }
+
+  /* mobile */
+  @media (max-width:760px){
+    input,select,textarea{ font-size:16px !important; }
+    .card{ padding:18px; border-radius:16px; }
+    .price-card{ padding:18px 18px; }
+    .price-card.recommended .pvalue{ font-size:30px; }
+    .switcher{ border-radius:14px; }
+  }
+  @media (max-width:600px){
+    .quote-modal-overlay{ align-items:flex-end; padding:0; }
+    .quote-modal{ border-radius:24px 24px 0 0; max-height:92vh; max-height:92dvh; padding:22px 18px calc(24px + env(safe-area-inset-bottom)); animation:sheetIn .45s cubic-bezier(.2,.9,.25,1); }
+    .quote-modal::before{ content:""; display:block; width:42px; height:4px; border-radius:4px; background:#4a586a; margin:-10px auto 16px; }
+    @keyframes sheetIn{ from{ transform:translateY(100%); } to{ transform:none; } }
+    .quote-step-actions{ flex-direction:column-reverse; }
+    .quote-preview-actions{ flex-direction:column; align-items:stretch; }
+    .quote-whatsapp-btn,.quote-download-btn,.quote-cancel-btn,.quote-next-btn{ justify-content:center; text-align:center; width:100%; }
+    .quote-choice-buttons{ flex-direction:column; }
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important; }
+  }
 </style>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -738,6 +995,7 @@
   </header>
 
   <div class="switcher">
+    <span class="pill" id="tabPill" aria-hidden="true"></span>
     <button type="button" class="tab-tape active" id="tabTape">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle><path d="M12 3v6M12 15v6M3 12h6M15 12h6"></path></svg>
       BOPP Tape
@@ -753,6 +1011,8 @@
   </div>
 
   <!-- ==================== BOPP TAPE CALCULATOR ==================== -->
+  <div class="toast" id="toast" role="alert" aria-live="assertive"></div>
+
   <div class="calc-panel active" id="panelTape">
     <div class="grid">
 
@@ -762,7 +1022,7 @@
           <label for="purchaseRate">Purchase rate (per KG)</label>
           <div class="rupee-input">
             <span>₹</span>
-            <input type="number" id="purchaseRate" value="185" step="0.01" min="0">
+            <input type="number" inputmode="decimal" id="purchaseRate" value="180" step="0.01" min="0">
             <span class="unit-suffix">/ kg</span>
           </div>
         </div>
@@ -781,7 +1041,7 @@
         <div class="field">
           <label for="micron">Micron</label>
           <div class="rupee-input">
-            <input type="number" id="micron" value="50" step="1" min="0">
+            <input type="number" inputmode="decimal" id="micron" value="50" step="1" min="0">
             <span class="unit-suffix">micron</span>
           </div>
         </div>
@@ -789,7 +1049,7 @@
         <div class="field">
           <label for="tapeLength">Tape length</label>
           <div class="rupee-input">
-            <input type="number" id="tapeLength" value="65" step="1" min="0">
+            <input type="number" inputmode="decimal" id="tapeLength" value="65" step="1" min="0">
             <span class="unit-suffix">metres</span>
           </div>
           <div class="helper-note">Conversion charge slab: <b id="conversionNote">₹300</b> (auto, based on length)</div>
@@ -847,7 +1107,7 @@
         <div class="field">
           <label for="quoteQuantity">Quantity</label>
           <div class="rupee-input">
-            <input type="number" id="quoteQuantity" placeholder="No. of box" min="0" step="1">
+            <input type="number" id="quoteQuantity" inputmode="numeric" placeholder="No. of box" min="0" step="1">
           </div>
         </div>
         <div class="field">
@@ -864,7 +1124,7 @@
       </div>
       <div id="quotePreviewStep" style="display:none;">
         <h3>Quote image</h3>
-        <canvas id="quoteCanvas" width="700" height="560"></canvas>
+        <canvas id="quoteCanvas" width="1400" height="1272"></canvas>
         <div class="quote-preview-actions">
           <button type="button" id="quoteWhatsappBtn" class="quote-whatsapp-btn">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.05 4C7.17 4 3.22 7.9 3.22 12.7c0 1.55.4 3.06 1.18 4.4L3 21l4.02-1.35a9.15 9.15 0 0 0 5.03 1.5h.01c4.88 0 8.84-3.9 8.84-8.7a8.6 8.6 0 0 0-3.3-6.13Zm-5.55 13.38h-.01a7.6 7.6 0 0 1-4.32-1.35l-.3-.2-3 1 .95-3.14-.2-.31a7.3 7.3 0 0 1-1.03-3.7c0-4.03 3.25-7.31 7.25-7.31a7.2 7.2 0 0 1 5.13 2.14 7.2 7.2 0 0 1 2.12 5.17c0 4.03-3.25 7.7-8.59 7.7Zm4.03-5.53c-.22-.11-1.3-.65-1.5-.72-.2-.07-.35-.11-.5.11-.14.22-.57.72-.7.87-.13.14-.26.16-.48.05-.22-.11-.94-.35-1.79-1.13-.66-.6-1.11-1.34-1.24-1.56-.13-.22-.01-.34.1-.45.1-.1.22-.26.33-.4.11-.13.14-.22.22-.37.07-.15.04-.28-.02-.4-.07-.11-.5-1.23-.68-1.68-.18-.44-.36-.38-.5-.39h-.43c-.14 0-.38.05-.58.28-.2.22-.76.75-.76 1.83s.78 2.12.89 2.27c.11.14 1.53 2.4 3.75 3.33.52.23.93.36 1.25.46.52.17 1 .14 1.37.09.42-.06 1.3-.53 1.48-1.05.18-.51.18-.94.13-1.03-.05-.09-.2-.15-.42-.26Z"/></svg>
@@ -936,7 +1196,7 @@
         <div class="field">
           <label for="length">Length</label>
           <div class="rupee-input">
-            <input type="number" id="length" value="0" step="1" min="0">
+            <input type="number" inputmode="decimal" id="length" value="0" step="1" min="0">
             <span class="unit-suffix">metres</span>
           </div>
         </div>
@@ -945,7 +1205,7 @@
           <label for="sqmRate">SQM rate</label>
           <div class="rupee-input">
             <span>₹</span>
-            <input type="number" id="sqmRate" value="0" step="0.01" min="0">
+            <input type="number" inputmode="decimal" id="sqmRate" value="0" step="0.01" min="0">
           </div>
         </div>
 
@@ -961,7 +1221,7 @@
           <label for="printingCharge">Printing charge</label>
           <div class="rupee-input">
             <span>₹</span>
-            <input type="number" id="printingCharge" value="0" step="0.01" min="0">
+            <input type="number" inputmode="decimal" id="printingCharge" value="0" step="0.01" min="0">
           </div>
         </div>
       </div>
@@ -1028,7 +1288,7 @@
         <div class="field">
           <label for="quoteQuantityProduct">Quantity</label>
           <div class="rupee-input">
-            <input type="number" id="quoteQuantityProduct" placeholder="No. of pcs" min="0" step="1">
+            <input type="number" id="quoteQuantityProduct" inputmode="numeric" placeholder="No. of pcs" min="0" step="1">
           </div>
         </div>
         <div class="field">
@@ -1045,7 +1305,7 @@
       </div>
       <div id="quotePreviewStepProduct" style="display:none;">
         <h3>Quote image</h3>
-        <canvas id="quoteCanvasProduct" width="700" height="560"></canvas>
+        <canvas id="quoteCanvasProduct" width="1400" height="1172"></canvas>
         <div class="quote-preview-actions">
           <button type="button" id="quoteWhatsappBtnProduct" class="quote-whatsapp-btn">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.05 4C7.17 4 3.22 7.9 3.22 12.7c0 1.55.4 3.06 1.18 4.4L3 21l4.02-1.35a9.15 9.15 0 0 0 5.03 1.5h.01c4.88 0 8.84-3.9 8.84-8.7a8.6 8.6 0 0 0-3.3-6.13Zm-5.55 13.38h-.01a7.6 7.6 0 0 1-4.32-1.35l-.3-.2-3 1 .95-3.14-.2-.31a7.3 7.3 0 0 1-1.03-3.7c0-4.03 3.25-7.31 7.25-7.31a7.2 7.2 0 0 1 5.13 2.14 7.2 7.2 0 0 1 2.12 5.17c0 4.03-3.25 7.7-8.59 7.7Zm4.03-5.53c-.22-.11-1.3-.65-1.5-.72-.2-.07-.35-.11-.5.11-.14.22-.57.72-.7.87-.13.14-.26.16-.48.05-.22-.11-.94-.35-1.79-1.13-.66-.6-1.11-1.34-1.24-1.56-.13-.22-.01-.34.1-.45.1-.1.22-.26.33-.4.11-.13.14-.22.22-.37.07-.15.04-.28-.02-.4-.07-.11-.5-1.23-.68-1.68-.18-.44-.36-.38-.5-.39h-.43c-.14 0-.38.05-.58.28-.2.22-.76.75-.76 1.83s.78 2.12.89 2.27c.11.14 1.53 2.4 3.75 3.33.52.23.93.36 1.25.46.52.17 1 .14 1.37.09.42-.06 1.3-.53 1.48-1.05.18-.51.18-.94.13-1.03-.05-.09-.2-.15-.42-.26Z"/></svg>
@@ -1066,7 +1326,7 @@
       <div class="card rpt-form">
         <div class="rpt-title">
           <div class="rpt-title-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M9 13h6M9 17h4"></path></svg></div>
-          <div><h2>Product Test Report</h2><p>Pick the party, product and sales person, then download the PDF or send it on WhatsApp.</p></div>
+          <div><h2>Product Test Report</h2><p>Pick the party, tick one or more products and the sales person, then download everything as one PDF.</p></div>
         </div>
 
         <div class="field">
@@ -1075,9 +1335,10 @@
         </div>
 
         <div class="field">
-          <label for="rptProd"><span class="rpt-n">2</span>Product</label>
-          <div class="select-input"><select id="rptProd"></select></div>
-          <div class="rpt-chip">Code <b id="rptCode"></b></div>
+          <label for="rptSearch"><span class="rpt-n">2</span>Products <em class="rpt-count" id="rptCount"></em></label>
+          <div class="text-input"><input id="rptSearch" type="search" placeholder="Search product…" autocomplete="off" enterkeyhint="search"></div>
+          <div class="rpt-tools"><button type="button" id="rptAll">Select all</button><button type="button" id="rptNone">Clear</button></div>
+          <div class="rpt-list" id="rptList" role="group" aria-label="Products"></div>
         </div>
 
         <div class="field">
@@ -1091,20 +1352,18 @@
         <div class="rpt-btns">
           <button type="button" class="rpt-btn dl" id="rptDl">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="M7 11l5 5 5-5"></path><path d="M5 21h14"></path></svg>
-            <span>Download PDF</span>
-          </button>
-          <button type="button" class="rpt-btn wa" id="rptWa">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.05 4C7.17 4 3.22 7.9 3.22 12.7c0 1.55.4 3.06 1.18 4.4L3 21l4.02-1.35a9.15 9.15 0 0 0 5.03 1.5h.01c4.88 0 8.84-3.9 8.84-8.7a8.6 8.6 0 0 0-3.3-6.13Zm-5.55 13.38h-.01a7.6 7.6 0 0 1-4.32-1.35l-.3-.2-3 1 .95-3.14-.2-.31a7.3 7.3 0 0 1-1.03-3.7c0-4.03 3.25-7.31 7.25-7.31a7.2 7.2 0 0 1 5.13 2.14 7.2 7.2 0 0 1 2.12 5.17c0 4.03-3.25 7.7-8.59 7.7Zm4.03-5.53c-.22-.11-1.3-.65-1.5-.72-.2-.07-.35-.11-.5.11-.14.22-.57.72-.7.87-.13.14-.26.16-.48.05-.22-.11-.94-.35-1.79-1.13-.66-.6-1.11-1.34-1.24-1.56-.13-.22-.01-.34.1-.45.1-.1.22-.26.33-.4.11-.13.14-.22.22-.37.07-.15.04-.28-.02-.4-.07-.11-.5-1.23-.68-1.68-.18-.44-.36-.38-.5-.39h-.43c-.14 0-.38.05-.58.28-.2.22-.76.75-.76 1.83s.78 2.12.89 2.27c.11.14 1.53 2.4 3.75 3.33.52.23.93.36 1.25.46.52.17 1 .14 1.37.09.42-.06 1.3-.53 1.48-1.05.18-.51.18-.94.13-1.03-.05-.09-.2-.15-.42-.26Z"/></svg>
-            <span>WhatsApp</span>
+            <span id="rptDlTxt">Download PDF</span>
           </button>
         </div>
         <div class="rpt-msg" id="rptMsg" role="status" aria-live="polite"></div>
       </div>
 
       <div class="rpt-preview">
-        <div class="rpt-preview-head"><b><i class="rpt-dot"></i>Live preview</b><span>A4 · PDF</span></div>
-        <div class="rpt-stage"><div id="rptFit"><div id="rptScaler">
-          <div id="rptSheet">
+        <div class="rpt-preview-head"><b><i class="rpt-dot"></i>Live preview</b><div class="rpt-pager"><button type="button" id="rptPrev" aria-label="Previous product">‹</button><span id="rptPg">1 / 1</span><button type="button" id="rptNext" aria-label="Next product">›</button></div></div>
+        <div class="rpt-now" id="rptNow"></div>
+        <div class="rpt-viewer" id="rptViewer"><div class="rpt-viewer-bar"><span>Scroll or pinch to zoom</span><button type="button" id="rptViewerClose">Close</button></div><div class="rpt-viewer-body" id="rptViewerBody"></div></div>
+        <div class="rpt-stage"><div id="rptFit" role="button" tabindex="0" aria-label="Tap to view full size"><div id="rptScaler">
+          <div id="rptSheet" class="rptS">
             <div class="hd"><div><img src="data:image/jpeg;base64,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" alt="Selmex"><div class="co">SELMEX INDUSTRIES PVT. LTD.</div></div>
               <div class="addr"><div><b>Delhi Office</b>T-2312, Faiz Road, Karol Bagh,<br>New Delhi-110005</div><div><b>Works, Bahadurgarh</b>GR-100, Ganpati Dham,<br>Industrial Area, Bahadurgarh,<br>Haryana-124507</div></div></div>
             <div class="cn"><div><b>Email</b> selmexent@gmail.com &nbsp;|&nbsp; nitish@foamtapes.in</div><div><b>Phone</b> 93159866800 &nbsp;|&nbsp; 8447885443 &nbsp;|&nbsp; 011-41600641</div></div>
@@ -1113,6 +1372,7 @@
             <div class="ft"><span>Expanded Polyethylene, Sheet, Air Bubble Film Rolls, Silicone Sealant, Self Adhesive Tapes, Stretch Film &amp; All Packaging Materials</span><span>CIN : U13946DL2023PTC411593</span></div>
           </div>
         </div></div></div>
+        <div class="rpt-zoomhint">Tap the report to view it full size</div>
       </div>
 
     </div>
@@ -1121,31 +1381,91 @@
 </div>
 
 <script>
-function setupComboInput(inputId, toggleId, listId){
-  const input = document.getElementById(inputId);
-  const toggle = document.getElementById(toggleId);
-  const list = document.getElementById(listId);
-  if (!input || !toggle || !list) return;
-  function open(){ list.classList.add('open'); }
-  function close(){ list.classList.remove('open'); }
-  toggle.addEventListener('click', (e) => {
-    e.stopPropagation();
-    if (list.classList.contains('open')) close(); else open();
-  });
-  input.addEventListener('focus', open);
-  list.querySelectorAll('.combo-option').forEach((opt) => {
-    opt.addEventListener('click', () => {
-      input.value = opt.getAttribute('data-value');
-      close();
-      input.focus();
+/* =============== Shared helpers: toast, validation, combo input, ripple, price pulse =============== */
+(function(){
+  const toastEl = document.getElementById('toast');
+  let toastT;
+  window.selmexToast = function(msg){
+    toastEl.textContent = msg; toastEl.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('show'), 2600);
+  };
+  window.selmexFlag = function(input, msg){
+    const box = input.closest('.text-input,.rupee-input,.combo-input') || input;
+    box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');
+    setTimeout(() => box.classList.remove('shake'), 700);
+    try { input.focus({ preventScroll:false }); } catch(e){ input.focus(); }
+    window.selmexToast(msg);
+  };
+  window.__validateQuote = function(qtyEl, widthEl, rate, rateMsg){
+    if (!(rate > 0)){ window.selmexToast(rateMsg); return false; }
+    if (!(parseFloat(widthEl.value) > 0)){ window.selmexFlag(widthEl, 'Enter the tape width'); return false; }
+    if (!(parseFloat(qtyEl.value) > 0)){ window.selmexFlag(qtyEl, 'Enter the quantity'); return false; }
+    return true;
+  };
+
+  function setupComboInput(inputId, toggleId, listId){
+    const input = document.getElementById(inputId);
+    const toggle = document.getElementById(toggleId);
+    const list = document.getElementById(listId);
+    if (!input || !toggle || !list) return;
+    const wrap = input.closest('.combo-input');
+    const open = () => { list.classList.add('open'); wrap.classList.add('is-open'); };
+    const close = () => { list.classList.remove('open'); wrap.classList.remove('is-open'); };
+    toggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (list.classList.contains('open')) close(); else open();
     });
+    input.addEventListener('focus', open);
+    input.addEventListener('input', () => {
+      const clean = input.value.replace(/[^\d.]/g, '');
+      if (clean !== input.value) input.value = clean;
+    });
+    list.querySelectorAll('.combo-option').forEach((opt) => {
+      opt.addEventListener('click', () => {
+        input.value = opt.getAttribute('data-value');
+        input.dispatchEvent(new Event('input', { bubbles:true }));
+        close();
+      });
+    });
+    document.addEventListener('click', (e) => { if (!wrap.contains(e.target)) close(); });
+  }
+  setupComboInput('quoteWidthSelect', 'quoteWidthComboToggle', 'quoteWidthComboList');
+  setupComboInput('quoteWidthSelectProduct', 'quoteWidthComboToggleProduct', 'quoteWidthComboListProduct');
+
+  document.querySelectorAll('.quote-modal').forEach(m => { m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true'); });
+
+  /* Escape closes whichever popup is open */
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const v = document.getElementById('rptViewer');
+    if (v && v.classList.contains('open')){ document.getElementById('rptViewerClose').click(); return; }
+    const open = document.querySelector('.quote-modal-overlay.open .quote-cancel-btn:not([style*="none"])');
+    const list = document.querySelector('.combo-list.open');
+    if (list){ list.classList.remove('open'); list.closest('.combo-input').classList.remove('is-open'); return; }
+    const visibleCancel = [...document.querySelectorAll('.quote-modal-overlay.open .quote-cancel-btn')].find(b => b.offsetParent !== null);
+    if (visibleCancel) visibleCancel.click();
   });
-  document.addEventListener('click', (e) => {
-    if (!input.closest('.combo-input').contains(e.target)) close();
+
+  /* tap ripple */
+  document.addEventListener('pointerdown', (e) => {
+    const b = e.target.closest('.share-quote-btn,.quote-next-btn,.rpt-btn,.segmented button,.quote-choice-btn,.switcher button,.quote-whatsapp-btn,.rpt-tools button,.step-btn,.quote-download-btn,.quote-cancel-btn');
+    if (!b || b.disabled) return;
+    const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 1.6;
+    const sp = document.createElement('span'); sp.className = 'ripple';
+    sp.style.cssText = 'width:'+d+'px;height:'+d+'px;left:'+(e.clientX - r.left - d/2)+'px;top:'+(e.clientY - r.top - d/2)+'px';
+    b.appendChild(sp); setTimeout(() => sp.remove(), 650);
+  }, { passive:true });
+
+  /* price pulse when a value actually changes */
+  ['v-minimum','v-recommended','v-p-minimum','v-p-recommended','v-p-minimum-piece','v-p-recommended-piece'].forEach(id => {
+    const el = document.getElementById(id); if (!el) return;
+    let last = el.textContent;
+    new MutationObserver(() => {
+      if (el.textContent === last) return;
+      last = el.textContent; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+    }).observe(el, { childList:true, characterData:true, subtree:true });
   });
-}
-setupComboInput('quoteWidthSelect', 'quoteWidthComboToggle', 'quoteWidthComboList');
-setupComboInput('quoteWidthSelectProduct', 'quoteWidthComboToggleProduct', 'quoteWidthComboListProduct');
+})();
 </script>
 <script>
 /* =============== Tab switching =============== */
@@ -1156,19 +1476,43 @@ const panelProduct = document.getElementById('panelProduct');
 const tabReport = document.getElementById('tabReport');
 const panelReport = document.getElementById('panelReport');
 
-function activate(tab, panel){
+const switcherEl = document.querySelector('.switcher');
+const pillEl = document.getElementById('tabPill');
+const TAB_COLOR = { tape:'var(--amber)', product:'var(--blue)', report:'var(--violet)' };
+function movePill(animate){
+  const a = switcherEl.querySelector('button.active'); if (!a) return;
+  if (animate === false) pillEl.style.transition = 'none';
+  pillEl.style.width = a.offsetWidth + 'px';
+  pillEl.style.transform = 'translateX(' + a.offsetLeft + 'px)';
+  if (animate === false){ void pillEl.offsetWidth; pillEl.style.transition = ''; }
+}
+function activate(tab, panel, name, byUser){
   [tabTape, tabProduct, tabReport].forEach(t => t.classList.toggle('active', t === tab));
   [panelTape, panelProduct, panelReport].forEach(p => p.classList.toggle('active', p === panel));
+  switcherEl.style.setProperty('--pill', TAB_COLOR[name]);
+  movePill();
+  try { localStorage.setItem('selmex_tab', name); } catch(e){}
+  if (byUser){
+    const top = switcherEl.getBoundingClientRect().top + window.scrollY - 10;
+    if (window.scrollY > top + 4) window.scrollTo({ top: Math.max(0, top), behavior:'smooth' });
+  }
 }
-function showTape(){ activate(tabTape, panelTape); }
-function showProduct(){ activate(tabProduct, panelProduct); }
-function showReport(){
-  activate(tabReport, panelReport);
+function showTape(e){ activate(tabTape, panelTape, 'tape', !!e); }
+function showProduct(e){ activate(tabProduct, panelProduct, 'product', !!e); }
+function showReport(e){
+  activate(tabReport, panelReport, 'report', !!e);
   if (window.__rptRender) window.__rptRender();
 }
 tabTape.addEventListener('click', showTape);
 tabProduct.addEventListener('click', showProduct);
 tabReport.addEventListener('click', showReport);
+window.addEventListener('resize', () => movePill(false));
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => movePill(false));
+movePill(false);
+try {
+  const saved = localStorage.getItem('selmex_tab');
+  if (saved === 'product') showProduct(); else if (saved === 'report') showReport();
+} catch(e){}
 
 /* =============== BOPP TAPE CALCULATOR LOGIC =============== */
 (function(){
@@ -1208,9 +1552,9 @@ tabReport.addEventListener('click', showReport);
   }
 
   function calculate() {
-    const purchaseRate = parseFloat(els.purchaseRate.value) || 0;
-    const micron = parseFloat(els.micron.value) || 0;
-    const tapeLength = parseFloat(els.tapeLength.value) || 0;
+    const purchaseRate = Math.max(0, parseFloat(els.purchaseRate.value) || 0);
+    const micron = Math.max(0, parseFloat(els.micron.value) || 0);
+    const tapeLength = Math.max(0, parseFloat(els.tapeLength.value) || 0);
 
     const conversionCharge = conversionChargeFor(tapeLength);
     document.getElementById('conversionNote').textContent = inr(conversionCharge, 0);
@@ -1246,7 +1590,7 @@ tabReport.addEventListener('click', showReport);
   calculate();
 
   window.__tapeCalc = { calculate, defaults: function(){
-    els.purchaseRate.value = '185';
+    els.purchaseRate.value = '180';
     els.micron.value = '50';
     els.tapeLength.value = '65';
     colourButtons.forEach(b => b.classList.remove('active'));
@@ -1274,6 +1618,7 @@ tabReport.addEventListener('click', showReport);
   const downloadLink = document.getElementById('quoteDownloadLink');
   const whatsappBtn = document.getElementById('quoteWhatsappBtn');
   let lastQuoteBlob = null;
+  let lastQuoteBlobP = null;
   let quoteDetails = { partyName: '', width: '24', quantity: 0 };
 
   // Preload Selmex logo so it is ready when we draw the canvas
@@ -1299,24 +1644,35 @@ tabReport.addEventListener('click', showReport);
     chooseRecommended.classList.remove('active');
   });
 
+  /* Details are kept between opens; the phone Back button only closes this popup */
+  let histPushed = false;
   function openOverlay(){
     overlay.classList.add('open');
-    partyNameInput.value = '';
-    widthSelect.value = '24';
-    quantityInput.value = '';
-    selectedPriceType = 'recommended';
-    chooseRecommended.classList.add('active');
-    chooseMinimum.classList.remove('active');
+    document.body.classList.add('modal-open');
     showStep('details');
+    if (!histPushed){
+      try { history.pushState({ selmexQuote: true }, ''); histPushed = true; } catch(e){}
+    }
   }
   function closeOverlay(){
     overlay.classList.remove('open');
+    document.body.classList.remove('modal-open');
+    if (histPushed){
+      histPushed = false;
+      try { history.back(); } catch(e){}
+    }
   }
+  window.addEventListener('popstate', () => {
+    if (overlay.classList.contains('open')){
+      overlay.classList.remove('open');
+    document.body.classList.remove('modal-open');
+      histPushed = false;
+    }
+  });
 
   shareBtn.addEventListener('click', openOverlay);
   cancelBtn0.addEventListener('click', closeOverlay);
   cancelBtn2.addEventListener('click', closeOverlay);
-  overlay.addEventListener('click', (e) => { if (e.target === overlay) closeOverlay(); });
 
   generateBtn.addEventListener('click', () => {
     quoteDetails = {
@@ -1324,6 +1680,9 @@ tabReport.addEventListener('click', showReport);
       width: widthSelect.value,
       quantity: parseFloat(quantityInput.value) || 0
     };
+    const d = window.__tapeQuoteData || {};
+    const rate = selectedPriceType === 'recommended' ? d.recommendedPrice : d.minimumPrice;
+    if (!window.__validateQuote(quantityInput, widthSelect, rate, 'Enter the purchase rate and tape length in the calculator first')) return;
     generateImage(selectedPriceType);
   });
 
@@ -1384,12 +1743,10 @@ tabReport.addEventListener('click', showReport);
     const data = window.__tapeQuoteData;
     if (!data) return;
 
-    const W = 700, H = 610;
+    const W = 700, H = 636;
     const dpr = 2;
     canvas.width = W * dpr;
     canvas.height = H * dpr;
-    canvas.style.width = W + 'px';
-    canvas.style.height = H + 'px';
     const ctx = canvas.getContext('2d');
     ctx.scale(dpr, dpr);
 
@@ -1497,7 +1854,7 @@ tabReport.addEventListener('click', showReport);
 
     // Price section — rate x qty + 18% GST = total (no minimum/recommended labels)
     const priceY = cardY + cardH + 24;
-    const priceH = 176;
+    const priceH = 198;
     roundRectPath(ctx, PAD, priceY, RIGHT - PAD, priceH, 12);
     const priceGrad = ctx.createLinearGradient(PAD, priceY, RIGHT, priceY);
     priceGrad.addColorStop(0, COL_PANEL2);
@@ -1576,14 +1933,15 @@ tabReport.addEventListener('click', showReport);
     const dataUrl = canvas.toDataURL('image/png');
     downloadLink.href = dataUrl;
 
-    canvas.toBlob((blob) => { lastQuoteBlob = blob; }, 'image/png');
+    lastQuoteBlobP = new Promise(res => canvas.toBlob(b => { lastQuoteBlob = b; res(b); }, 'image/png'));
 
     showStep('preview');
   }
 
   whatsappBtn.addEventListener('click', async () => {
-    if (!lastQuoteBlob) return;
-    const file = new File([lastQuoteBlob], 'bopp-tape-quote.png', { type: 'image/png' });
+    const qBlob = lastQuoteBlobP ? await lastQuoteBlobP : lastQuoteBlob;
+    if (!qBlob) return;
+    const file = new File([qBlob], 'bopp-tape-quote.png', { type: 'image/png' });
 
     // Preferred: native share sheet with ONLY the image attached (no text/title/link)
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
@@ -1690,10 +2048,10 @@ tabReport.addEventListener('click', showReport);
   }
 
   function calculate() {
-    const length = parseFloat(els.length.value) || 0;
-    const sqmRate = parseFloat(els.sqmRate.value) || 0;
-    const processingCharge = parseFloat(els.processingCharge.value) || 0;
-    const printingCharge = parseFloat(els.printingCharge.value) || 0;
+    const length = Math.max(0, parseFloat(els.length.value) || 0);
+    const sqmRate = Math.max(0, parseFloat(els.sqmRate.value) || 0);
+    const processingCharge = Math.max(0, parseFloat(els.processingCharge.value) || 0);
+    const printingCharge = Math.max(0, parseFloat(els.printingCharge.value) || 0);
 
     const autoPcs = AUTO_PCS[width] || 0;
     document.getElementById('autoPcsNote').textContent = autoPcs;
@@ -1710,6 +2068,9 @@ tabReport.addEventListener('click', showReport);
     document.getElementById('v-p-recommended').textContent = hasLength ? inr(recommendedPrice) : '—';
     document.getElementById('v-p-minimum-piece').textContent = hasLength ? inr(minimumPerPiece) : '—';
     document.getElementById('v-p-recommended-piece').textContent = hasLength ? inr(recommendedPerPiece) : '—';
+
+    document.getElementById('widthMinus').disabled = displayWidth <= width - STEP_RANGE;
+    document.getElementById('widthPlus').disabled = displayWidth >= width + STEP_RANGE;
 
     window.__productQuoteData = {
       productName: productSelect.value,
@@ -1760,6 +2121,7 @@ tabReport.addEventListener('click', showReport);
   const downloadLink = document.getElementById('quoteDownloadLinkProduct');
   const whatsappBtn = document.getElementById('quoteWhatsappBtnProduct');
   let lastQuoteBlob = null;
+  let lastQuoteBlobP = null;
   let quoteDetails = { partyName: '', width: '24', quantity: 0 };
   let selectedPriceType = 'recommended';
 
@@ -1794,24 +2156,38 @@ tabReport.addEventListener('click', showReport);
     chooseRecommended.classList.remove('active');
   });
 
+  /* Details are kept between opens; the phone Back button only closes this popup */
+  let histPushed = false;
+  let widthTouched = false;
+  widthSelect.addEventListener('input', () => { widthTouched = true; });
   function openOverlay(){
     overlay.classList.add('open');
-    partyNameInput.value = '';
-    widthSelect.value = '24';
-    quantityInput.value = '';
-    selectedPriceType = 'recommended';
-    chooseRecommended.classList.add('active');
-    chooseMinimum.classList.remove('active');
+    document.body.classList.add('modal-open');
     showStep('details');
+    if (!widthTouched && window.__productQuoteData) widthSelect.value = window.__productQuoteData.width;
+    if (!histPushed){
+      try { history.pushState({ selmexQuote: true }, ''); histPushed = true; } catch(e){}
+    }
   }
   function closeOverlay(){
     overlay.classList.remove('open');
+    document.body.classList.remove('modal-open');
+    if (histPushed){
+      histPushed = false;
+      try { history.back(); } catch(e){}
+    }
   }
+  window.addEventListener('popstate', () => {
+    if (overlay.classList.contains('open')){
+      overlay.classList.remove('open');
+    document.body.classList.remove('modal-open');
+      histPushed = false;
+    }
+  });
 
   shareBtn.addEventListener('click', openOverlay);
   cancelBtn0.addEventListener('click', closeOverlay);
   cancelBtn2.addEventListener('click', closeOverlay);
-  overlay.addEventListener('click', (e) => { if (e.target === overlay) closeOverlay(); });
 
   generateBtn.addEventListener('click', () => {
     quoteDetails = {
@@ -1819,6 +2195,9 @@ tabReport.addEventListener('click', showReport);
       width: widthSelect.value,
       quantity: parseFloat(quantityInput.value) || 0
     };
+    const d = window.__productQuoteData || {};
+    const rate = selectedPriceType === 'recommended' ? d.recommendedPerPiece : d.minimumPerPiece;
+    if (!window.__validateQuote(quantityInput, widthSelect, rate, 'Enter the length and SQM rate in the calculator first')) return;
     generateImage(selectedPriceType);
   });
 
@@ -1826,12 +2205,10 @@ tabReport.addEventListener('click', showReport);
     const data = window.__productQuoteData;
     if (!data) return;
 
-    const W = 700, H = 580;
+    const W = 700, H = 586;
     const dpr = 2;
     canvas.width = W * dpr;
     canvas.height = H * dpr;
-    canvas.style.width = W + 'px';
-    canvas.style.height = H + 'px';
     const ctx = canvas.getContext('2d');
     ctx.scale(dpr, dpr);
 
@@ -1900,7 +2277,7 @@ tabReport.addEventListener('click', showReport);
     ctx.lineTo(RIGHT, 144);
     ctx.stroke();
 
-    const cardX = PAD, cardY = 160, cardW = RIGHT - PAD, cardH = 190;
+    const cardX = PAD, cardY = 160, cardW = RIGHT - PAD, cardH = 140;
     roundRectPath(ctx, cardX, cardY, cardW, cardH, 12);
     ctx.fillStyle = COL_PANEL;
     ctx.fill();
@@ -1930,7 +2307,7 @@ tabReport.addEventListener('click', showReport);
     });
 
     const priceY = cardY + cardH + 24;
-    const priceH = 176;
+    const priceH = 198;
     roundRectPath(ctx, PAD, priceY, RIGHT - PAD, priceH, 12);
     const priceGrad = ctx.createLinearGradient(PAD, priceY, RIGHT, priceY);
     priceGrad.addColorStop(0, COL_PANEL2);
@@ -2008,14 +2385,15 @@ tabReport.addEventListener('click', showReport);
     const dataUrl = canvas.toDataURL('image/png');
     downloadLink.href = dataUrl;
 
-    canvas.toBlob((blob) => { lastQuoteBlob = blob; }, 'image/png');
+    lastQuoteBlobP = new Promise(res => canvas.toBlob(b => { lastQuoteBlob = b; res(b); }, 'image/png'));
 
     showStep('preview');
   }
 
   whatsappBtn.addEventListener('click', async () => {
-    if (!lastQuoteBlob) return;
-    const file = new File([lastQuoteBlob], 'product-quote.png', { type: 'image/png' });
+    const qBlob = lastQuoteBlobP ? await lastQuoteBlobP : lastQuoteBlob;
+    if (!qBlob) return;
+    const file = new File([qBlob], 'product-quote.png', { type: 'image/png' });
 
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       try {
@@ -2098,33 +2476,76 @@ evafoam:[['Black EVA foam, 4 mm ± 0.5 mm thick','Peel strength ≥ 18 N/inch wi
 });
 
   const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-  let NOX = false;
+  const keys = Object.keys(P);
+  let NOX = false, sel = [keys[0]], cur = keys[0];
   const store = {
     get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
     set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
   };
+  const say = t => { $('rptMsg').textContent = t; };
 
-  $('rptProd').innerHTML = Object.entries(P).map(([k,v]) => `<option value="${k}">${v.name}</option>`).join('');
   $('rptSp').innerHTML = SP.map((s,i) => `<option value="${i}">${s[0]}</option>`).join('');
   const savedSp = store.get('selmex_rpt_sp');
   if (savedSp !== null && SP[savedSp]) $('rptSp').value = savedSp;
 
+  /* ---- product list ---- */
+  $('rptList').innerHTML = keys.map(k => `<label class="rpt-item" data-k="${k}" data-n="${P[k].name.toLowerCase()} ${P[k].code.toLowerCase()}"><input type="checkbox" value="${k}"><span class="rpt-box"></span><span>${P[k].name}</span></label>`).join('') + '<div class="rpt-empty" id="rptEmpty" hidden>No product found</div>';
+  const items = [...document.querySelectorAll('#rptList .rpt-item')];
+
+  function sync(){
+    sel = keys.filter(k => items.find(i => i.dataset.k === k).querySelector('input').checked);
+    if (sel.length && !sel.includes(cur)) cur = sel[0];
+    items.forEach(i => {
+      const on = sel.includes(i.dataset.k);
+      i.classList.toggle('on', on);
+      i.classList.toggle('view', i.dataset.k === cur);
+    });
+    $('rptCount').textContent = sel.length + ' selected';
+    $('rptDl').disabled = !sel.length;
+    $('rptDlTxt').textContent = sel.length > 1 ? 'Download PDF (' + sel.length + ' products)' : 'Download PDF';
+    const idx = sel.indexOf(cur);
+    $('rptPg').textContent = sel.length ? (idx + 1) + ' / ' + sel.length : '0 / 0';
+    $('rptPrev').disabled = idx <= 0; $('rptNext').disabled = idx < 0 || idx >= sel.length - 1;
+    $('rptNow').textContent = P[cur].name;
+    if (!sel.length) say('Select at least one product to download.'); else if ($('rptMsg').textContent.startsWith('Select at least')) say('');
+  }
+  items.forEach(i => {
+    const cb = i.querySelector('input');
+    cb.checked = sel.includes(i.dataset.k);
+    cb.addEventListener('change', () => { if (cb.checked) cur = i.dataset.k; sync(); render(); });
+  });
+  $('rptSearch').addEventListener('input', () => {
+    const q = $('rptSearch').value.trim().toLowerCase(); let n = 0;
+    items.forEach(i => { const show = !q || i.dataset.n.includes(q); i.hidden = !show; if (show) n++; });
+    $('rptEmpty').hidden = n > 0;
+  });
+  const visible = () => items.filter(i => !i.hidden);
+  $('rptAll').onclick = () => { visible().forEach(i => i.querySelector('input').checked = true); sync(); render(); };
+  $('rptNone').onclick = () => { visible().forEach(i => i.querySelector('input').checked = false); sync(); render(); };
+  $('rptPrev').onclick = () => { const i = sel.indexOf(cur); if (i > 0){ cur = sel[i-1]; sync(); render(); } };
+  $('rptNext').onclick = () => { const i = sel.indexOf(cur); if (i < sel.length-1){ cur = sel[i+1]; sync(); render(); } };
+
+  /* ---- sheet drawing ---- */
   const extra = () => {
-    const w = W[$('rptProd').value];
+    const w = W[cur];
     return (w && !NOX) ? '<div class=two><div><h3>Why choose this product</h3>'+li(w[0])+'</div><div><h3>Usage</h3>'+li(w[1])+'</div></div>' : '';
   };
   function paint(){
-    const p = P[$('rptProd').value], s = SP[$('rptSp').value], party = $('rptParty').value.trim();
+    const p = P[cur], s = SP[$('rptSp').value], party = $('rptParty').value.trim();
+    const group = h => h.replace(/(?:<h3>[^<]*<\/h3><ul>(?:(?!<\/ul>)[\s\S])*<\/ul>){2,}/g, run => {
+      const parts = run.match(/<h3>[^<]*<\/h3><ul>(?:(?!<\/ul>)[\s\S])*<\/ul>/g);
+      return '<div class="two" style="grid-template-columns:repeat(' + Math.min(parts.length,3) + ',1fr)">' + parts.map(x => '<div>' + x + '</div>').join('') + '</div>';
+    });
     const d = new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
-    $('rptAv').textContent = s[0][0]; $('rptRn').textContent = s[0]; $('rptRp').textContent = '+'+s[1]; $('rptCode').textContent = p.code;
-    $('rptBody').innerHTML = "<h2>Product Test Report</h2><div class='meta'><div><b>Party</b><strong style='font-size:14px;font-weight:600'>"+(party?esc(party):"-")+"</strong></div><div><b>Date:</b> "+d+"</div><div><b>Product:</b> "+p.name+"</div><div><b>Code:</b> "+p.code+"</div><div><b>Sales person:</b> "+s[0]+"</div><div><b>Contact:</b> +"+s[1]+"</div></div>"+p.html()+extra()+"<div class='cta'><b>Questions about this report?</b><br>Please contact our sales person for any query. We are happy to help you choose the right product. Call or WhatsApp <b>"+s[0]+"</b> on <b>+"+s[1]+"</b>.</div><p class='disc'>Values are typical test values. Users should evaluate suitability for their application before commercial use.</p>";
+    $('rptAv').textContent = s[0][0]; $('rptRn').textContent = s[0]; $('rptRp').textContent = '+'+s[1];
+    $('rptBody').innerHTML = "<h2>Product Test Report</h2><div class='meta'><div><b>Party</b><strong style='font-size:14px;font-weight:600'>"+(party?esc(party):"-")+"</strong></div><div><b>Date:</b> "+d+"</div><div><b>Product:</b> "+p.name+"</div><div><b>Code:</b> "+p.code+"</div><div><b>Sales person:</b> "+s[0]+"</div><div><b>Contact:</b> +"+s[1]+"</div></div>"+group(p.html())+extra()+"<div class='cta'><b>Questions about this report?</b><br>Please contact our sales person for any query. We are happy to help you choose the right product. Call or WhatsApp <b>"+s[0]+"</b> on <b>+"+s[1]+"</b>.</div><p class='disc'>Values are typical test values. Users should evaluate suitability for their application before commercial use.</p>";
   }
   function draw(){
     const sh = $('rptSheet'), bd = $('rptBody');
     NOX = false; paint(); bd.style.zoom = 1;
     if (sh.offsetHeight > 1123){ NOX = true; paint(); }
     let z = 1;
-    while (sh.offsetHeight > 1123 && z > 0.45){ z -= 0.02; bd.style.zoom = z; }
+    while (sh.offsetHeight > 1123 && z > 0.3){ z -= 0.02; bd.style.zoom = z; }
   }
   function fit(){
     const f = $('rptFit'), s = $('rptScaler');
@@ -2138,36 +2559,45 @@ evafoam:[['Black EVA foam, 4 mm ± 0.5 mm thick','Peel strength ≥ 18 N/inch wi
   }
   window.__rptRender = render;
   window.__rptReset = () => {
-    $('rptParty').value = ''; $('rptProd').selectedIndex = 0; $('rptSp').selectedIndex = 0;
-    store.set('selmex_rpt_sp','0'); say(''); render();
+    $('rptParty').value = ''; $('rptSearch').value = ''; items.forEach(i => { i.hidden = false; i.querySelector('input').checked = i.dataset.k === keys[0]; });
+    $('rptEmpty').hidden = true; cur = keys[0]; $('rptSp').selectedIndex = 0; store.set('selmex_rpt_sp','0'); say(''); sync(); render();
   };
 
   $('rptParty').addEventListener('input', render);
-  $('rptProd').addEventListener('change', render);
   $('rptSp').addEventListener('change', () => { store.set('selmex_rpt_sp', $('rptSp').value); render(); });
   window.addEventListener('resize', () => { if ($('panelReport').classList.contains('active')) fit(); });
   window.addEventListener('orientationchange', () => setTimeout(render, 250));
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
 
-  const say = t => { $('rptMsg').textContent = t; };
+  /* ---- PDF (one page per selected product) ---- */
   function fname(){
-    const p = $('rptParty').value.trim().replace(/[^\w]+/g,'_') || 'Report';
-    return 'Selmex_' + P[$('rptProd').value].code.replace(/[^\w]+/g,'_') + '_' + p + '.pdf';
+    const party = $('rptParty').value.trim().replace(/[^\w]+/g,'_') || 'Report';
+    if (sel.length === 1) return 'Selmex_' + P[sel[0]].code.replace(/[^\w]+/g,'_') + '_' + party + '.pdf';
+    return 'Selmex_Test_Reports_' + party + '_' + sel.length + '_products.pdf';
   }
-  async function makePdf(){
+  const tick = () => new Promise(r => setTimeout(r, 40));
+  async function makePdf(list){
     if (!window.html2canvas || !window.jspdf) throw new Error('libs');
     const sc = $('rptScaler'), old = sc.style.transform, sh = $('rptSheet'), wp = $('rptFit'), bd = $('rptBody');
-    sc.style.transform = 'none'; wp.style.overflow = 'visible';
-    const bz = bd.style.zoom; bd.style.zoom = '';
-    const hs = Math.max(sh.offsetHeight, 1123);
-    sh.style.width = Math.max(794, Math.round(hs*210/297)) + 'px'; sh.style.minHeight = hs + 'px';
-    let cv;
-    try { cv = await html2canvas(sh, {scale:2, backgroundColor:'#ffffff', useCORS:true}); }
-    finally { sc.style.transform = old; sh.style.width = ''; sh.style.minHeight = ''; wp.style.overflow = ''; bd.style.zoom = bz; fit(); }
-    const {jsPDF} = window.jspdf, pdf = new jsPDF('p','mm','a4'), PW = 210, PH = 297;
-    const rt = cv.height / cv.width; let iw = PW, ih = PW * rt;
-    if (ih > PH){ ih = PH; iw = PH / rt; }
-    pdf.addImage(cv.toDataURL('image/jpeg', .92), 'JPEG', (PW-iw)/2, 0, iw, ih);
+    const keep = cur, {jsPDF} = window.jspdf, pdf = new jsPDF('p','mm','a4'), PW = 210, PH = 297;
+    try {
+      for (let n = 0; n < list.length; n++){
+        say('Preparing page ' + (n+1) + ' of ' + list.length + '…'); await tick();
+        cur = list[n]; draw();
+        sc.style.transform = 'none'; wp.style.overflow = 'visible';
+        const bz = bd.style.zoom; bd.style.zoom = '';
+        const hs = Math.max(sh.offsetHeight, 1123);
+        sh.style.width = Math.max(794, Math.round(hs*210/297)) + 'px'; sh.style.minHeight = hs + 'px';
+        let cv;
+        try { cv = await html2canvas(sh, {scale:2, backgroundColor:'#ffffff', useCORS:true}); }
+        finally { sc.style.transform = old; sh.style.width = ''; sh.style.minHeight = ''; wp.style.overflow = ''; bd.style.zoom = bz; }
+        const rt = cv.height / cv.width; let iw = PW, ih = PW * rt;
+        if (ih > PH){ ih = PH; iw = PH / rt; }
+        if (n) pdf.addPage();
+        pdf.addImage(cv.toDataURL('image/jpeg', .92), 'JPEG', (PW-iw)/2, 0, iw, ih);
+        cv.width = cv.height = 0;
+      }
+    } finally { cur = keep; draw(); fit(); }
     return pdf.output('blob');
   }
   function save(b){
@@ -2175,23 +2605,32 @@ evafoam:[['Black EVA foam, 4 mm ± 0.5 mm thick','Peel strength ≥ 18 N/inch wi
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   }
-  async function run(btn, fn){
-    btn.disabled = true; btn.classList.add('busy'); say('Preparing PDF…');
-    try { await fn(); } catch(e){ say('Could not create the PDF. Check your internet and try again.'); }
-    btn.disabled = false; btn.classList.remove('busy');
+  $('rptDl').onclick = async () => {
+    if (!sel.length) return;
+    const btn = $('rptDl'); btn.disabled = true; btn.classList.add('busy');
+    try { save(await makePdf(sel.slice())); say(sel.length > 1 ? 'PDF with ' + sel.length + ' products downloaded.' : 'PDF downloaded.'); }
+    catch(e){ say('Could not create the PDF. Check your internet and try again.'); }
+    btn.classList.remove('busy'); sync();
+  };
+  /* ---- full-size viewer ---- */
+  document.body.appendChild($('rptViewer'));
+  function openViewer(){
+    const v = $('rptViewer'), body = $('rptViewerBody');
+    const c = $('rptSheet').cloneNode(true); c.removeAttribute('id');
+    c.style.zoom = Math.min(1, Math.max(0.6, (window.innerWidth * 1.7) / 794)); body.innerHTML = ''; body.appendChild(c); v.classList.add('open'); document.body.classList.add('modal-open');
+    try { history.pushState({ rptViewer:true }, ''); vPushed = true; } catch(e){}
   }
-  $('rptDl').onclick = () => run($('rptDl'), async () => { save(await makePdf()); say('PDF downloaded.'); });
-  $('rptWa').onclick = () => run($('rptWa'), async () => {
-    const s = SP[$('rptSp').value], p = P[$('rptProd').value], party = $('rptParty').value.trim();
-    const text = 'Selmex Industries: product test report\nParty: ' + (party||'-') + '\nProduct: ' + p.name + '\nSales person: ' + s[0] + ' (+' + s[1] + ')';
-    const blob = await makePdf(), file = new File([blob], fname(), {type:'application/pdf'});
-    if (navigator.canShare && navigator.canShare({files:[file]})){
-      try { await navigator.share({files:[file], text}); say('Choose WhatsApp in the share sheet.'); return; }
-      catch(e){ if (e.name === 'AbortError'){ say(''); return; } }
-    }
-    save(blob); window.open('https://wa.me/' + s[1] + '?text=' + encodeURIComponent(text), '_blank');
-    say('PDF downloaded. In the WhatsApp chat, tap the attach icon and pick the PDF.');
-  });
+  let vPushed = false;
+  function closeViewer(){
+    $('rptViewer').classList.remove('open'); document.body.classList.remove('modal-open');
+    if (vPushed){ vPushed = false; try { history.back(); } catch(e){} }
+  }
+  window.addEventListener('popstate', () => { if ($('rptViewer').classList.contains('open')){ $('rptViewer').classList.remove('open'); document.body.classList.remove('modal-open'); vPushed = false; } });
+  $('rptFit').addEventListener('click', openViewer);
+  $('rptFit').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openViewer(); } });
+  $('rptViewerClose').addEventListener('click', closeViewer);
+  sync();
+  render();
 })();
 </script>
 </body>
