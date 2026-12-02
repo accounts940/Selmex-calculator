@@ -3,9 +3,9 @@ const VERSION = 'selmex-v3';
 const FONTS = 'selmex-fonts-v1';
 const CORE = [
   './', 'index.html', 'manifest.webmanifest',
-  'logo-header.jpg', 'logo-sheet.jpg', 'logo-quote.png',
-  'icon-192.png', 'icon-512.png', 'maskable-512.png', 'apple-touch-icon.png', 'favicon.png',
-  'html2canvas.min.js', 'jspdf.umd.min.js'
+  'assets/logo-header.jpg', 'assets/logo-sheet.jpg', 'assets/logo-quote.png',
+  'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon.png',
+  'vendor/html2canvas.min.js', 'vendor/jspdf.umd.min.js'
 ];
 
 self.addEventListener('install', (e) => {
