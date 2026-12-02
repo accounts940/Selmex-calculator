@@ -1,6 +1,8 @@
-/* Selmex PWA service worker. Bump VERSION whenever any file changes. */
-const VERSION = 'selmex-v4';
-const FONTS = 'selmex-fonts-v1';
+/* Selmex PRICE CALCULATOR service worker. Bump VERSION whenever any file changes.
+   Cache names are unique to this app so it never touches the other Selmex apps on the same github.io address. */
+const PREFIX = 'selmex-calculator-';
+const VERSION = PREFIX + 'v5';
+const FONTS = PREFIX + 'fonts-v1';
 const CORE = [
   './', 'index.html', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon.png',
@@ -14,7 +16,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== FONTS).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k.startsWith(PREFIX) && k !== VERSION && k !== FONTS).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
