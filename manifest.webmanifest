@@ -1,10 +1,10 @@
 {
-  "id": "./",
+  "id": "/Selmex-calculator/",
   "name": "Selmex Price Calculator",
   "short_name": "Selmex",
   "description": "Selmex Industries price calculators, quote images and product test reports.",
-  "start_url": "./?source=pwa",
-  "scope": "./",
+  "start_url": "/Selmex-calculator/?source=pwa",
+  "scope": "/Selmex-calculator/",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#1B2129",
