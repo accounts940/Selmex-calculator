@@ -1,9 +1,8 @@
 /* Selmex PWA service worker. Bump VERSION whenever any file changes. */
-const VERSION = 'selmex-v3';
+const VERSION = 'selmex-v4';
 const FONTS = 'selmex-fonts-v1';
 const CORE = [
   './', 'index.html', 'manifest.webmanifest',
-  'assets/logo-header.jpg', 'assets/logo-sheet.jpg', 'assets/logo-quote.png',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon.png',
   'vendor/html2canvas.min.js', 'vendor/jspdf.umd.min.js'
 ];
