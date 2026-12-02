@@ -1,7 +1,7 @@
 /* Selmex PRICE CALCULATOR service worker. Bump VERSION whenever any file changes.
    Cache names are unique to this app so it never touches the other Selmex apps on the same github.io address. */
 const PREFIX = 'selmex-calculator-';
-const VERSION = PREFIX + 'v5';
+const VERSION = PREFIX + 'v6';
 const FONTS = PREFIX + 'fonts-v1';
 const CORE = [
   './', 'index.html', 'manifest.webmanifest',
