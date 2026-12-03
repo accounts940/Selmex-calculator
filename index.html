@@ -1579,7 +1579,7 @@
           </div>
         </div>
 
-        <div class="field">
+        <div class="field" id="pchLayerField">
           <label>Layer</label>
           <input type="hidden" id="pchLayer" value="2">
           <div class="segmented" id="pchLayerSeg">
@@ -1588,7 +1588,7 @@
           </div>
         </div>
 
-        <div class="field">
+        <div class="field" id="pchGsmField">
           <label for="pchGsm">GSM</label>
           <div class="select-input"><select id="pchGsm"></select></div>
         </div>
@@ -2909,7 +2909,8 @@ evafoam:[['Black EVA foam, 4 mm ± 0.5 mm thick','Peel strength ≥ 18 N/inch wi
   // Flap addition to length = same as flap inch (1 inch flap adds 1 inch)
   const FLAP_MULT=1;
   // Products shown at top; flap option appears for all for now
-  const PRODUCTS=[{n:"Bubble Bag",flap:true},{n:"HMHD",flap:true},{n:"E.P.E",flap:true}];
+  // rate = fixed price (no layer / GSM) for that product; Bubble Bag has no fixed rate so it uses layer + GSM
+  const PRODUCTS=[{n:"Bubble Bag",flap:true},{n:"HMHD",flap:true,rate:0.0072},{n:"E.P.E",flap:true,rate:0.0042}];
   let prod=0,flapOn=false;
   const $=id=>document.getElementById(id);
 
@@ -2924,6 +2925,8 @@ evafoam:[['Black EVA foam, 4 mm ± 0.5 mm thick','Peel strength ≥ 18 N/inch wi
   }
   function setup(){
     $("pchFlapBox").hidden=!PRODUCTS[prod].flap;
+    const fixed=PRODUCTS[prod].rate!=null;
+    $("pchLayerField").hidden=fixed;$("pchGsmField").hidden=fixed;
     if(!PRODUCTS[prod].flap){flapOn=false;flapUI()}
   }
   function flapUI(){
@@ -2938,10 +2941,10 @@ evafoam:[['Black EVA foam, 4 mm ± 0.5 mm thick','Peel strength ≥ 18 N/inch wi
     s.innerHTML='<option value="">Select GSM</option>'+Object.keys(RATES[l]).map(g=>`<option value="${g}">${g} GSM</option>`).join("");
   }
   function calc(){
-    const L=parseFloat($("pchLen").value),W=parseFloat($("pchWid").value),l=$("pchLayer").value,g=$("pchGsm").value;
+    const fixed=PRODUCTS[prod].rate!=null,L=parseFloat($("pchLen").value),W=parseFloat($("pchWid").value),l=$("pchLayer").value,g=$("pchGsm").value;
     $("pchOut").textContent="–";$("pchNote").textContent="";
-    if(!(L>0)||!(W>0)||!l||!g){const m=[];if(!(L>0))m.push("length");if(!(W>0))m.push("width");if(!l)m.push("layer");else if(!g)m.push("GSM");$("pchNote").textContent="Still needed: "+m.join(", ");return}
-    const add=flapOn?parseFloat($("pchFlap").value)*FLAP_MULT:0,eL=L+add,rate=RATES[l][g];
+    if(!(L>0)||!(W>0)||(!fixed&&(!l||!g))){const m=[];if(!(L>0))m.push("length");if(!(W>0))m.push("width");if(!fixed){if(!l)m.push("layer");else if(!g)m.push("GSM")}$("pchNote").textContent="Still needed: "+m.join(", ");return}
+    const add=flapOn?parseFloat($("pchFlap").value)*FLAP_MULT:0,eL=L+add,rate=fixed?PRODUCTS[prod].rate:RATES[l][g];
     if(rate==null){$("pchNote").textContent="Rate for this GSM is not set yet";return}
     const p=eL*W*2*rate;
     $("pchOut").textContent="₹ "+p.toFixed(2);
