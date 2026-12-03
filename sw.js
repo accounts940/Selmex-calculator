@@ -1,7 +1,7 @@
 /* Selmex PRICE CALCULATOR service worker. Bump VERSION whenever any file changes.
    Cache names are unique to this app so it never touches the other Selmex apps on the same github.io address. */
 const PREFIX = 'selmex-calculator-';
-const VERSION = PREFIX + 'v6';
+const VERSION = PREFIX + 'v7';
 const FONTS = PREFIX + 'fonts-v1';
 const CORE = [
   './', 'index.html', 'manifest.webmanifest',
@@ -10,7 +10,12 @@ const CORE = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+  // cache:'reload' makes sure fresh files are fetched from the server, not the browser's old copy
+  e.waitUntil(
+    caches.open(VERSION)
+      .then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' }))))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener('activate', (e) => {
@@ -37,12 +42,16 @@ self.addEventListener('fetch', (e) => {
   }
   if (url.origin !== location.origin) return;
 
-  // App page: open instantly from cache, update it in the background for the next visit
+  // App page: ALWAYS try the newest version first; use the saved copy only when offline
   if (req.mode === 'navigate'){
     e.respondWith(caches.open(VERSION).then(async (cache) => {
-      const hit = (await cache.match(req, { ignoreSearch: true })) || (await cache.match('index.html'));
-      const net = fetch(req).then(r => { if (r && r.ok) cache.put('index.html', r.clone()); return r; }).catch(() => hit);
-      return hit || net;
+      try {
+        const r = await fetch(req, { cache: 'no-cache' });
+        if (r && r.ok) cache.put('index.html', r.clone());
+        return r;
+      } catch (err) {
+        return (await cache.match(req, { ignoreSearch: true })) || (await cache.match('index.html'));
+      }
     }));
     return;
   }
