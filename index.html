@@ -1572,6 +1572,7 @@
                   <option value="1">1 inch</option>
                   <option value="1.5">1.5 inch</option>
                   <option value="2">2 inch</option>
+                  <option value="2.5">2.5 inch</option>
                 </select>
               </div>
             </div>
@@ -2900,13 +2901,13 @@ evafoam:[['Black EVA foam, 4 mm ± 0.5 mm thick','Peel strength ≥ 18 N/inch wi
 /* =============== Pouch / Bags calculator (test phase) =============== */
 (function(){
   // ===== EDIT HERE: GSM rates (null = rate not provided yet) =====
-  // Updated: 2 layer rates reduced by 3%, 3 layer rates reduced by 10%
+  // Updated: 2 layer rates reduced by 6%, 3 layer rates reduced by 15%
   const RATES={
-    2:{30:0.005529,40:0.006887,50:0.008245,60:0.009603,70:0.010961,80:0.012319,90:0.013677,100:0.015035,110:0.016296,120:0.017751},
-    3:{100:0.01665,110:0.0189,120:0.01971}
+    2:{30:0.005358,40:0.006674,50:0.00799,60:0.009306,70:0.010622,80:0.011938,90:0.013254,100:0.01457,110:0.015792,120:0.017202},
+    3:{100:0.015725,110:0.01785,120:0.018615}
   };
-  // Flap addition to length = flap inch x 2
-  const FLAP_MULT=2;
+  // Flap addition to length = same as flap inch (1 inch flap adds 1 inch)
+  const FLAP_MULT=1;
   // Products shown at top; flap option appears for all for now
   const PRODUCTS=[{n:"Bubble Bag",flap:true},{n:"HMHD",flap:true},{n:"E.P.E",flap:true}];
   let prod=0,flapOn=false;
