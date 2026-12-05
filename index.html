@@ -2731,6 +2731,17 @@ kapton:[['Handles temperatures up to 260 °C','Electrical insulation, voltage re
 evafoam:[['Black EVA foam, 4 mm ± 0.5 mm thick','Peel strength ≥ 18 N/inch with hot melt adhesive','Custom widths available, with release paper'],['Gasketing and sealing','Cushioning and gap filling','Use within 50 to 60 °C']]
 });
 
+Object.assign(P,{
+maskbrown:mk('Masking Tape (Brown)','Crepe paper, 0.130 mm','Brown crepe paper masking tape coated with a strong adhesive. High adhesion strength and tear resistant, a next generation product for packing solutions.',['Sr.','Property','Unit','Required value'],[[1,'Backing material','-','Kraft paper'],[2,'Color','Visual','Brown'],[3,'Total thickness','mm','0.130 ± 0.010'],[4,'Adhesion to steel','gms/25 mm','600 min.'],[5,'Tensile strength','kgf/25 mm','6.2 min.'],[6,'Elongation','%','6 min.']],[]),
+deerfoam:mk('Deer Foam Tape Yellow Liner','EVA foam, 2.0 mm','Single side EVA foam tape coated with hotmelt adhesive, with excellent adhesion, high shear strength and long ageing properties.',['Property','Unit','Value'],[['Color','-','White foam, yellow liner'],['Backing','-','EVA foam'],['Adhesive type','-','Hotmelt based'],['Thickness','mm','2.0 ± 0.05'],['Initial tack','Steel ball no.','# 15'],['Tensile strength','N/25 mm','≥ 50'],['Holding power','h','≥ 2'],['Peel adhesion','N/25 mm','≥ 14'],['Elongation','%','≥ 5'],['Temperature resistance','°C','0 – 80']],[]),
+alufoil:mk('Aluminum Foil Tape','Aluminum foil, 40 micron','Soft aluminum foil tape for permanent sealing, holding, splicing or masking. High temperature resistance, electrical and thermal conductivity, and Class L low flammability rating.',['Property','Unit','Value'],[['Color','-','Silver'],['Backing','-','Aluminum foil'],['Adhesive type','-','Hotmelt based'],['Thickness','mic','40 ± 0.05'],['Initial tack','Steel ball no.','# 20'],['Tensile strength','N/25 mm','≥ 30'],['Holding power','h','≥ 12'],['Peel adhesion','N/25 mm','≥ 16'],['Elongation','%','≥ 0'],['Temperature resistance','°C','0 – 60']],[])
+});
+Object.assign(W,{
+maskbrown:[['Environment friendly, bio-degradable and recyclable','Strong adhesion to steel: 600 gms/25 mm minimum','Tear resistant crepe paper backing, 0.130 mm thick','Standard width 48 mm and 72 mm, length 50 m'],['Sealing light to medium weight cartons made of corrugated sheets','Security seal due to high adhesive power','BUTT splicing in board manufacturing','Replacement of plastic based tapes in e-commerce packing']],
+deerfoam:[['Excellent conformability to different surfaces and shapes','Strong adhesion with high shear strength','Resistant to moisture and most chemicals','Available in 1.0 mm to 5.0 mm thickness'],['Fixing accessories and impact prevention in automotive','Securing components in electronics and white goods','Mounting in construction, interior and signage','LED module assembly and heat transfer']],
+alufoil:[['Reflective foil backing for heat and light','Flame resistant: Class L low flammability rating','High temperature resistance','Electrical and thermal conductivity'],['Splicing thin gauge foils and heat reflection','Thermal heat conduction','Sealing and patching, indoors and outdoors','Electroplating mask and truck trailer repairs']]
+});
+
   const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
   const keys = Object.keys(P);
   let NOX = false, sel = [keys[0]], cur = keys[0];
